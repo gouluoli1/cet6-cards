@@ -258,7 +258,263 @@ var NOTE=[
 {w:"lack",s:"阅",b:1,p:"",z:"缺乏",a:"abundance",c:"lack of leadership",n:"—"},
 {w:"nature",s:"阅",b:1,p:"",z:"本质；天性；自然",a:"—",c:"human nature",n:"—"}
 ];
-W=W.concat(EXTRA).concat(NOTE);
+var NEW=[
+{w:"vortex",s:"阅",b:1,p:"",z:"漩涡；无法脱身的处境",a:"—",c:"fall into a vortex; a love vortex",n:"vert-（转），水槽里旋转下漏的坑"},
+{w:"sneaky",s:"阅",b:1,p:"",z:"偷偷摸摸的；阴险的",a:"—",c:"a sneaky trick",n:"sneak（动词：偷偷溜）+-y 变形容词"},
+{w:"consistency",s:"阅",b:1,p:"",z:"持续性；前后一致",a:"—",c:"maintain consistency",n:""},
+{w:"facilitate",s:"阅",b:1,p:"",z:"促进；使便利",a:"—",c:"facilitate communication",n:"facil(容易)+-itate"},
+{w:"behave",s:"阅",b:1,p:"",z:"表现；举止规矩",a:"—",c:"behave well / behave yourself",n:"be-(加强)+have(握住、控制)"},
+{w:"justify",s:"阅",b:1,p:"",z:"证明……合理；为……辩护",a:"—",c:"justify doing sth; justify one's choice",n:""},
+{w:"particular",s:"阅",b:1,p:"",z:"特定的；挑剔的",a:"—",c:"be particular about / in particular",n:"part 部分"},
+{w:"trauma",s:"阅",b:1,p:"",z:"心理创伤",a:"—",c:"carry / leave deep trauma",n:""},
+{w:"evaluate",s:"阅",b:1,p:"",z:"评估；评价",a:"—",c:"evaluate progress",n:"e-向外 + valu价值 + -ate"},
+{w:"desperation",s:"阅",b:1,p:"",z:"绝望；走投无路；拼命",a:"—",c:"in desperation / in one's desperation to",n:"de- 没有 + sper 希望 + -ation"},
+{w:"regulate",s:"阅",b:1,p:"",z:"调节；管理；监管",a:"—",c:"regulate the market",n:"regul(规则、标准)+-ate"},
+{w:"agency",s:"阅",b:1,p:"",z:"能动性；自主选择的能力",a:"—",c:"funding agency; travel agency; human age",n:"ag-做 + -ency"},
+{w:"influential",s:"阅",b:1,p:"",z:"有影响力的",a:"—",c:"an influential theory",n:"别与 fluent（流利的）混"},
+{w:"demonstrate",s:"阅",b:1,p:"",z:"证明；演示；展示",a:"—",c:"demonstrate that",n:"de-完全 + monstr展示 + -ate"},
+{w:"conclusion",s:"阅",b:1,p:"",z:"结论；结尾",a:"—",c:"draw a conclusion",n:"con-共同 + clus关闭 + -ion"},
+{w:"administration",s:"阅",b:1,p:"",z:"管理；行政；政府",a:"—",c:"the administration of a curriculum",n:"ad-(去)+ministr(服务)+-ation"},
+{w:"otherwise",s:"阅",b:1,p:"",z:"否则；不这样；相反地",a:"—",c:"think otherwise",n:"other + -wise"},
+{w:"effective",s:"阅",b:1,p:"",z:"有效的；奏效的",a:"—",c:"an effective strategy",n:""},
+{w:"practical",s:"阅",b:1,p:"",z:"实用的；实际的",a:"—",c:"practical skills",n:"pract(做)+-ical"},
+{w:"conservation",s:"阅",b:1,p:"",z:"保护；节约（合理利用、不浪费）",a:"—",c:"wildlife conservation",n:"con-(共同、加强)+serv(保持)+-ation"},
+{w:"complain",s:"阅",b:1,p:"",z:"抱怨；投诉（正式）",a:"—",c:"complain about sth",n:"com-（共同）+ plain（哀叹）"},
+{w:"contribute",s:"阅",b:1,p:"",z:"促成；贡献",a:"—",c:"contribute to sth",n:"con- 共同 + tribute 给予"},
+{w:"virtue",s:"阅",b:1,p:"",z:"美德；品德（评价人）",a:"—",c:"a rare virtue; it is a virtue to do sth",n:"拉丁语 virtus（力量、品德）"},
+{w:"semester",s:"阅",b:1,p:"",z:"学期",a:"—",c:"next semester; this semester",n:""},
+{w:"thrive",s:"阅",b:1,p:"",z:"兴旺；繁荣；蓬勃发展",a:"—",c:"thrive in a changing market",n:"thrive(生长旺盛)"},
+{w:"argument",s:"阅",b:1,p:"",z:"论点；争论",a:"—",c:"my argument is that",n:"argu（说清楚）+ -ment，名词"},
+{w:"coordinate",s:"阅",b:1,p:"",z:"协调；使配合",a:"—",c:"coordinate with sb",n:"co-共同 + ordin顺序 + -ate"},
+{w:"competition",s:"阅",b:1,p:"",z:"比赛；竞争",a:"—",c:"debate competition",n:""},
+{w:"collaborate",s:"阅",b:1,p:"",z:"合作；共同创造（深度共创，1+1>2）",a:"—",c:"collaborate with sb on sth",n:"col-（共同）+ labor（劳动，同源词 laborat"},
+{w:"extent",s:"阅",b:1,p:"",z:"程度；范围",a:"—",c:"to some extent; to a certain degree",n:"ex- 向外 + tent 伸展"},
+{w:"disappointed",s:"阅",b:1,p:"",z:"失望的",a:"—",c:"be disappointed in/with sb",n:""},
+{w:"confused",s:"阅",b:1,p:"",z:"感到困惑的",a:"—",c:"be confused about sth",n:"-ed 表“人感到……”，-ing 表“令人……”"},
+{w:"traditional",s:"阅",b:1,p:"",z:"传统的",a:"—",c:"traditional financial services",n:"tradition（传统）+ -al"},
+{w:"component",s:"阅",b:1,p:"",z:"组成部分；部件",a:"—",c:"a core component of sth",n:"com-(共同)+pon(放置)+-ent"},
+{w:"persistence",s:"阅",b:1,p:"",z:"坚持不懈；持之以恒",a:"—",c:"persistence pays off",n:""},
+{w:"regulation",s:"阅",b:1,p:"",z:"监管；规章制度",a:"—",c:"government regulation",n:"regul（规则）+-ation"},
+{w:"resolve",s:"阅",b:1,p:"",z:"解决；决心",a:"—",c:"resolve the problem",n:""},
+{w:"implement",s:"阅",b:1,p:"",z:"实施；执行",a:"—",c:"implement a policy",n:"im-进入 + ple填满 + -ment"},
+{w:"curriculum",s:"阅",b:1,p:"",z:"全部课程；课程体系",a:"—",c:"the school curriculum",n:"curr(跑)+culum(场所)=跑道"},
+{w:"guarantee",s:"阅",b:1,p:"",z:"保证；担保；保修单；保障",a:"—",c:"guarantee sb sth / under guarantee",n:"古法语 garant 担保人"},
+{w:"reluctant",s:"阅",b:1,p:"",z:"不情愿的；勉强的",a:"—",c:"be reluctant to do sth",n:""},
+{w:"proportion",s:"阅",b:1,p:"",z:"比例；均衡；部分",a:"—",c:"in proportion to",n:"pro-（按照）+ portion（部分）"},
+{w:"granted",s:"阅",b:1,p:"",z:"诚然； admittedly（用于让步）",a:"—",c:"Granted, ... Nonetheless, ...",n:""},
+{w:"beyond",s:"阅",b:1,p:"",z:"超出；超过",a:"—",c:"beyond expectations; beyond human contro",n:""},
+{w:"rarely",s:"阅",b:1,p:"",z:"很少；几乎不",a:"—",c:"rarely leads anywhere",n:""},
+{w:"perfect",s:"阅",b:1,p:"",z:"使完善；使完美（亦作 adj. 完美的）",a:"—",c:"perfect the laws and regulations",n:""},
+{w:"patent",s:"阅",b:1,p:"",z:"专利；adj. 明显的",a:"—",c:"apply for a patent / patent lie",n:"patens 敞开的"},
+{w:"agenda",s:"阅",b:1,p:"",z:"（隐藏的）目的；议程",a:"—",c:"with an agenda; without any agenda",n:""},
+{w:"standard",s:"阅",b:1,p:"",z:"标准；水准",a:"—",c:"below/above the standard",n:""},
+{w:"nonetheless",s:"阅",b:1,p:"",z:"尽管如此（比 however 更正式）",a:"—",c:"Granted, ... Nonetheless, ...",n:"写成一个词，不是 none the less"},
+{w:"responsibility",s:"阅",b:1,p:"",z:"责任；职责",a:"—",c:"push the responsibility onto sb",n:""},
+{w:"walkable",s:"阅",b:1,p:"",z:"适合步行的",a:"—",c:"a walkable city",n:""},
+{w:"general",s:"阅",b:1,p:"",z:"一般的；总体的（非 generate 产生）",a:"—",c:"general categories",n:"gen 种类 + -al = 属于整个种类的"},
+{w:"master",s:"阅",b:1,p:"",z:"掌握；大师；硕士",a:"—",c:"master a skill; master's degree; master ",n:"mag 大、伟大"},
+{w:"remind",s:"阅",b:1,p:"",z:"使想起；提醒",a:"—",c:"remind sb of sth; remind sb that...",n:""},
+{w:"negotiation",s:"阅",b:1,p:"",z:"谈判；协商",a:"—",c:"business negotiation",n:""},
+{w:"underestimate",s:"阅",b:1,p:"",z:"低估",a:"—",c:"underestimate the risk",n:""},
+{w:"achieve",s:"阅",b:1,p:"",z:"实现；达到；取得",a:"—",c:"achieve a goal / achieve success",n:"a- + chieve 来自 chief 顶端，登上顶峰"},
+{w:"possess",s:"阅",b:1,p:"",z:"拥有（较正式）",a:"—",c:"possess a skill/talent",n:"名词是 possession，别用名词替动词"},
+{w:"overall",s:"阅",b:1,p:"",z:"总体上；整体上（adj. 总体的）",a:"—",c:"overall result; overall picture",n:""},
+{w:"assign",s:"阅",b:1,p:"",z:"指派；分配（任务）",a:"—",c:"assign sb the responsibility of doing",n:"as-朝向 + sign签名"},
+{w:"ostensibly",s:"阅",b:1,p:"",z:"表面上地；貌似",a:"—",c:"ostensibly improve sth",n:"os-朝向 + tens伸展 + -ible + -ly"},
+{w:"judiciously",s:"阅",b:1,p:"",z:"明智地；有判断力地",a:"—",c:"use sth judiciously",n:"judic判断 + -ious + -ly"},
+{w:"accountability",s:"阅",b:1,p:"",z:"问责制；责任感",a:"—",c:"lack of accountability",n:"account解释 + able能够 + -ity"},
+{w:"heritage",s:"阅",b:1,p:"",z:"遗产；传统",a:"—",c:"cultural heritage",n:"herit(继承)+-age"},
+{w:"consequence",s:"阅",b:1,p:"",z:"后果；结果",a:"—",c:"as a consequence",n:"con-共同 + sequ跟随 + -ence"},
+{w:"access",s:"阅",b:1,p:"",z:"通道；使用权；进入",a:"—",c:"access to",n:"ac-朝向 + cess走"},
+{w:"determination",s:"阅",b:1,p:"",z:"决心；坚定",a:"—",c:"show determination",n:""},
+{w:"enhance",s:"阅",b:1,p:"",z:"增强（价值、吸引力、声誉）",a:"—",c:"enhance reputation / enhance mutual trus",n:"en-使 + hance高"},
+{w:"lifestyle",s:"阅",b:1,p:"",z:"生活方式",a:"—",c:"change people's lifestyle",n:"life(生活)+style(方式)"},
+{w:"efficiency",s:"阅",b:1,p:"",z:"效率；功效",a:"—",c:"improve efficiency",n:"ef-(出)+fic(做)+-iency"},
+{w:"specific",s:"阅",b:1,p:"",z:"具体的；特定的",a:"—",c:"a specific strategy",n:"spec(看)+-ific"},
+{w:"significantly",s:"阅",b:1,p:"",z:"极大地；显著地",a:"—",c:"significantly change sth",n:"significant(重要的)+-ly"},
+{w:"shared",s:"阅",b:1,p:"",z:"共有的；共同的；普遍的",a:"—",c:"shared taste / shared values",n:"share + -ed"},
+{w:"suppose",s:"阅",b:1,p:"",z:"认为；猜想；假设（非“建议”）",a:"—",c:"be supposed to do sth",n:"sup- 下面 + pose 放，先把想法垫在下面当前提"},
+{w:"finance",s:"阅",b:1,p:"",z:"为…提供资金；财政",a:"—",c:"be financed from...",n:""},
+{w:"determined",s:"阅",b:1,p:"",z:"下定决心的",a:"—",c:"be determined to do sth",n:""},
+{w:"agreement",s:"阅",b:1,p:"",z:"协议；约定（正式）",a:"—",c:"honor an agreement",n:""},
+{w:"trivial",s:"阅",b:1,p:"",z:"琐碎的；微不足道的",a:"—",c:"trivial matters / details",n:"tri- 三 + via 路（三岔路口聊八卦）"},
+{w:"desperately",s:"阅",b:1,p:"",z:"极度地；拼命地（不是“绝望地”）",a:"—",c:"desperately wish / desperately broke",n:"desperate（极想要的、绝望的）+ -ly"},
+{w:"generation",s:"阅",b:1,p:"",z:"一代人；世代",a:"—",c:"the next generation",n:"gener（产生）+ -ation"},
+{w:"solidarity",s:"阅",b:1,p:"",z:"团结；凝聚力",a:"—",c:"in solidarity with sb",n:"solid(坚实)+-arity"},
+{w:"innovation",s:"阅",b:1,p:"",z:"创新",a:"—",c:"technological innovation",n:"in-(进入)+nov(新)+-ation"},
+{w:"tendency",s:"阅",b:1,p:"",z:"倾向；癖性",a:"—",c:"have a tendency to do sth",n:"tend(伸向)+-ency"},
+{w:"nonsense",s:"阅",b:1,p:"",z:"胡说八道；废话；荒谬",a:"—",c:"talk nonsense / make nonsense of sth",n:"non-（没有）+ sense（意义）"},
+{w:"enterprise",s:"阅",b:1,p:"",z:"企业；事业；进取心",a:"—",c:"private enterprise / extraordinary enter",n:"enter-（在……之间）+ prise（抓住，同源词 pr"},
+{w:"recall",s:"阅",b:1,p:"",z:"回忆；召回；撤回",a:"—",c:"recall a message",n:"re- 回 + call 叫"},
+{w:"proper",s:"阅",b:1,p:"",z:"恰当的；合适的",a:"—",c:"proper attire for the interview",n:"proprius 自己的、专属的"},
+{w:"passion",s:"阅",b:1,p:"",z:"激情；酷爱",a:"—",c:"have a passion for",n:"pass 承受"},
+{w:"propose",s:"阅",b:1,p:"",z:"提议；打算",a:"—",c:"propose doing / propose to do / propose ",n:"pro 向前 + pose 摆"},
+{w:"mutual",s:"阅",b:1,p:"",z:"相互的；彼此的",a:"—",c:"mutual effort; mutual respect",n:"mut 交换"},
+{w:"principle",s:"阅",b:1,p:"",z:"原则；原理；准则",a:"—",c:"basic principles",n:"与 principal（校长；主要的）同音不同拼写"},
+{w:"undermine",s:"阅",b:1,p:"",z:"削弱；暗中破坏",a:"—",c:"undermine one's authority",n:"under（在下）+ mine（挖）"},
+{w:"incentivize",s:"阅",b:1,p:"",z:"激励；驱动（去做某事）",a:"—",c:"be incentivized to do sth",n:"incentive（激励）+ -ize（动词化）"},
+{w:"smarts",s:"阅",b:1,p:"",z:"聪明才智；学识（口语）",a:"—",c:"back up those smarts",n:"smart（聪明）+ -s 名词化"},
+{w:"contain",s:"阅",b:1,p:"",z:"包含；容纳；控制住",a:"—",c:"contain information",n:"con-（全部）+ tain（握住），全握在手里"},
+{w:"intervention",s:"阅",b:1,p:"",z:"干预；介入",a:"—",c:"regulatory intervention",n:"inter-之间 + ven来 + -tion"},
+{w:"diversity",s:"阅",b:1,p:"",z:"多样性；差异",a:"—",c:"cultural diversity",n:"diverse多样的 + -ity"},
+{w:"capability",s:"阅",b:1,p:"",z:"潜力；胜任力",a:"—",c:"the capability to do sth",n:"capable有能力的 + -ity"},
+{w:"literally",s:"阅",b:1,p:"",z:"字面意义上地；确实地（别滥用为“简直”）",a:"—",c:"literally died laughing",n:"literal（字面的）+ -ly"},
+{w:"steady",s:"阅",b:1,p:"",z:"平稳的；稳步的",a:"—",c:"steady development; steady growth",n:""},
+{w:"credible",s:"阅",b:1,p:"",z:"可信的（证据、说法）",a:"—",c:"a credible source",n:"cred（相信）+ -ible（能被……的）"},
+{w:"involve",s:"阅",b:1,p:"",z:"涉及；包含（作为过程的一部分）",a:"—",c:"be involved in",n:"in-（进入）+ volve（卷），卷进去"},
+{w:"inadvertently",s:"阅",b:1,p:"",z:"无意中地；非故意地",a:"—",c:"inadvertently harm sth",n:"in-(否定)+advert(注意)+-ently"},
+{w:"outlet",s:"阅",b:1,p:"",z:"出口；发泄途径；专卖店",a:"—",c:"retail outlet",n:"out + let 让出"},
+{w:"receive",s:"阅",b:1,p:"",z:"收到（客观动作，不一定想要）",a:"—",c:"receive a gift; receive a transplant",n:"re-(回)+ceive(网住)"},
+{w:"resolution",s:"阅",b:1,p:"",z:"决议；决心；解决（过程）；分辨率",a:"—",c:"pass a resolution / New Year's resolutio",n:"re-（彻底）+ solut（解开）+ -ion"},
+{w:"departure",s:"阅",b:1,p:"",z:"离开；启程",a:"—",c:"a surprise departure",n:"de-(分开)+part(部分)+-ure"},
+{w:"conduct",s:"阅",b:1,p:"",z:"行为；实施",a:"—",c:"conduct an experiment",n:"con-(共同)+duct(引导)"},
+{w:"aesthetic",s:"阅",b:1,p:"",z:"审美的；美学的",a:"—",c:"aesthetic taste（审美品味）",n:"aesthet（感知、感觉）"},
+{w:"perspective",s:"阅",b:1,p:"",z:"视角；透视（穿透表面看本质）",a:"—",c:"from a historical perspective",n:"per-（穿过）+ spect（看）+-ive"},
+{w:"imperative",s:"阅",b:1,p:"",z:"迫切的；必要的；当务之急的",a:"—",c:"It is imperative to do sth",n:"imper-（命令、统治，同源词 emperor）+ -at"},
+{w:"marked",s:"阅",b:1,p:"",z:"显著的；明显的（亦为 mark 的过去分词）",a:"—",c:"marked changes / marked improvement",n:""},
+{w:"sensitivity",s:"阅",b:1,p:"",z:"敏感度；灵敏度",a:"—",c:"cultural sensitivity / show sensitivity ",n:"sens 感觉"},
+{w:"subject",s:"阅",b:1,p:"",z:"主体；主题；adj. 受支配的",a:"—",c:"be subject to",n:"sub 下 + ject 扔"},
+{w:"exponentially",s:"阅",b:1,p:"",z:"指数级地",a:"—",c:"grow exponentially",n:""},
+{w:"convenience",s:"阅",b:1,p:"",z:"便利；方便",a:"—",c:"the convenience of AI tools",n:""},
+{w:"literacy",s:"阅",b:1,p:"",z:"读写能力；素养",a:"—",c:"financial literacy",n:"liter（文字）+ -acy"},
+{w:"fulfill",s:"阅",b:1,p:"",z:"实现（梦想、承诺）；履行；使满足",a:"—",c:"fulfill a dream / promise",n:"ful（满）+ fill（填），把瓶子填满"},
+{w:"strategy",s:"阅",b:1,p:"",z:"策略",a:"—",c:"an effective strategy",n:"strateg(将略)+-y"},
+{w:"hypothesis",s:"阅",b:2,p:"",z:"假设；假说",a:"—",c:"put forward a hypothesis",n:"hypo-（在下面）+ thesis（放置、论点）"},
+{w:"factor",s:"阅",b:2,p:"",z:"因素（非 factory 工业）",a:"—",c:"a key factor",n:"fact（做）+ -or（事物）"},
+{w:"patience",s:"阅",b:2,p:"",z:"耐心",a:"—",c:"patience toward sb / patience for doing ",n:"pati（忍受）+-ence"},
+{w:"conditions",s:"阅",b:2,p:"",z:"环境；状况；局势（医学语境指疾病）",a:"—",c:"living conditions / long term conditions",n:""},
+{w:"sensibility",s:"阅",b:2,p:"",z:"感受力；情感；鉴赏力",a:"—",c:"artistic sensibility / offend sb's sensi",n:"sensible 的名词形式，18世纪义为细腻感受力"},
+{w:"revolution",s:"阅",b:2,p:"",z:"革命；旋转",a:"—",c:"",n:"re- 回 + volut 转，彻底翻转"},
+{w:"prefer",s:"阅",b:2,p:"",z:"更偏爱；更喜欢",a:"—",c:"prefer A to B",n:"pre- 在前 + fer 拿 = 拿到前面来"},
+{w:"appear",s:"阅",b:2,p:"",z:"似乎；看起来；出现",a:"—",c:"appear to do sth",n:"appear to do = 似乎做某事"},
+{w:"assumption",s:"阅",b:2,p:"",z:"假定；前提",a:"—",c:"make an assumption",n:"assume 的名词"},
+{w:"capital",s:"阅",b:2,p:"",z:"资本；资金；首都",a:"—",c:"venture capital; human capital",n:"capit 头"},
+{w:"record",s:"阅",b:2,p:"",z:"纪录；记录（重音变词性）",a:"—",c:"break a record; keep a record of",n:"re- 再 + cord 心"},
+{w:"embrace",s:"阅",b:2,p:"",z:"拥抱；欣然接受",a:"—",c:"embrace change; embrace diversity",n:"em- 进入 + brace 手臂"},
+{w:"apologize",s:"阅",b:2,p:"",z:"道歉",a:"—",c:"apologize to sb for sth",n:""},
+{w:"emerge",s:"阅",b:2,p:"",z:"浮现；出现；显露",a:"—",c:"emerge from; emerge in one's mind",n:"别与 emergency（紧急情况）混，词形相近但义不同"},
+{w:"sporadic",s:"阅",b:2,p:"",z:"零星的；断断续续的",a:"—",c:"sporadic effort",n:""},
+{w:"satisfy",s:"阅",b:2,p:"",z:"满足（需求、期望）",a:"—",c:"satisfy people's expectations",n:"satis（足够）+ -fy（使），做到足够"},
+{w:"insidious",s:"阅",b:2,p:"",z:"阴险的；暗中危害的",a:"—",c:"the insidious nature of",n:"in-里面 + sid坐 + -ious"},
+{w:"awareness",s:"阅",b:2,p:"",z:"意识；认识",a:"—",c:"raise awareness",n:"aware意识到的 + -ness"},
+{w:"affect",s:"阅",b:2,p:"",z:"影响",a:"—",c:"affect sb's mood",n:"af-(去)+fect(做)"},
+{w:"universal",s:"阅",b:2,p:"",z:"普遍的；全体的（非 universe 宇宙）",a:"—",c:"universal appeal",n:"uni（单一）+ vers（转）+ -al"},
+{w:"coincident",s:"阅",b:2,p:"",z:"巧合的；同时发生的",a:"—",c:"be coincident with",n:"co-（共同）+ in-（在上）+ cid（落下）"},
+{w:"ethical",s:"阅",b:2,p:"",z:"道德的；合乎伦理的",a:"—",c:"ethical persuasion / business ethics",n:"ethos（希腊语：风俗、品格）+ -ical"},
+{w:"poverty",s:"阅",b:2,p:"",z:"贫穷；贫困",a:"—",c:"live in poverty; escape poverty",n:"pover 贫穷（poor）"},
+{w:"ordinary",s:"阅",b:2,p:"",z:"普通的；平凡的",a:"—",c:"out of the ordinary",n:"ordin 顺序"},
+{w:"criticism",s:"阅",b:2,p:"",z:"批评；评论",a:"—",c:"harsh criticism; partly justified",n:"critic 批评家 → criticize 批评 → cr"},
+{w:"outcome",s:"阅",b:2,p:"",z:"结果；成果",a:"—",c:"the outcome of sth",n:""},
+{w:"sustain",s:"阅",b:2,p:"",z:"维持；支撑；遭受",a:"—",c:"sustain economic growth",n:""},
+{w:"discourse",s:"阅",b:2,p:"",z:"话语；论述；演讲",a:"—",c:"public discourse",n:"dis-分开 + course跑"},
+{w:"faculty",s:"阅",b:2,p:"",z:"全体教员；系；才能",a:"—",c:"faculty members",n:"facul(容易做到，同源 facile)+-ty"},
+{w:"department",s:"阅",b:2,p:"",z:"部门；系",a:"—",c:"department store",n:"de-(分开)+part(部分)+-ment"},
+{w:"stifle",s:"阅",b:2,p:"",z:"扼杀；抑制",a:"—",c:"stifle innovation",n:"画面：被子捂住头，无法呼吸"},
+{w:"heaven",s:"阅",b:2,p:"",z:"天堂；天空",a:"—",c:"Heaven and Hell; for heaven's sake",n:"古英语 heofon，与 heave(托起)同源"},
+{w:"beholder",s:"阅",b:2,p:"",z:"观看者；旁观者",a:"—",c:"in the eye of the beholder（情人眼里出西施）",n:"be-（加强）+ hold（拿住/看）+ -er（人）"},
+{w:"regulations",s:"阅",b:2,p:"",z:"法规；规章；条例",a:"—",c:"laws and regulations",n:"regul-（规则）"},
+{w:"discriminate",s:"阅",b:2,p:"",z:"区分；歧视",a:"—",c:"discriminate between A and B; discrimina",n:"dis- 分开 + crimin 分辨"},
+{w:"valueless",s:"阅",b:2,p:"",z:"毫无价值的",a:"—",c:"valueless to sb; valueless for doing sth",n:"value + -less 无"},
+{w:"tempting",s:"阅",b:2,p:"",z:"诱人的",a:"—",c:"a tempting offer",n:""},
+{w:"scenario",s:"阅",b:2,p:"",z:"情境；设想的情况",a:"—",c:"a worst-case scenario",n:"scene（场景）+ -ario"},
+{w:"wealthy",s:"阅",b:2,p:"",z:"富有的（不是“虚弱”）",a:"—",c:"the already wealthy",n:"wealth（财富）+ -y"},
+{w:"overwhelmed",s:"阅",b:2,p:"",z:"被压垮的；不知所措的",a:"—",c:"feel overwhelmed by",n:"over-过度 + whelm淹没"},
+{w:"appoint",s:"阅",b:2,p:"",z:"任命；指定（职位）",a:"—",c:"appoint sb to a position",n:"ap- 朝向 + point 指"},
+{w:"autonomous",s:"阅",b:2,p:"",z:"自主的；自治的",a:"—",c:"autonomous agency",n:"auto-自己 + nom法则 + -ous"},
+{w:"exposure",s:"阅",b:2,p:"",z:"暴露；接触；曝光",a:"—",c:"exposure to",n:"ex-向外 + pos放 + -ure"},
+{w:"alternative",s:"阅",b:2,p:"",z:"替代方案；可供选择的事物",a:"—",c:"an alternative to sth",n:"altern(交替)+-ive(名词后缀)"},
+{w:"robust",s:"阅",b:2,p:"",z:"强有力的；健壮的",a:"—",c:"a robust framework",n:"拉丁 robur(橡树、力量)"},
+{w:"perception",s:"阅",b:2,p:"",z:"认知；看法；感知",a:"—",c:"public perception",n:"per-(完全)+cept(抓)+-ion"},
+{w:"restore",s:"阅",b:2,p:"",z:"修复；恢复（靠外力）",a:"—",c:"restore order / restore confidence",n:"re-（重新）+ store（建立/存回）"},
+{w:"urgent",s:"阅",b:2,p:"",z:"紧急的；迫切的",a:"—",c:"an urgent need for",n:"强调事情紧急，与 eager 相对"},
+{w:"available",s:"阅",b:2,p:"",z:"有空的；可获得的",a:"—",c:"be available for",n:""},
+{w:"caution",s:"阅",b:2,p:"",z:"谨慎；警告",a:"—",c:"with caution; exercise caution; caution ",n:"-tion 名词后缀，au 像“嗷”"},
+{w:"elective",s:"阅",b:2,p:"",z:"选修课（adj. 选修的）",a:"—",c:"choose an elective",n:""},
+{w:"confirm",s:"阅",b:2,p:"",z:"确认；证实",a:"—",c:"confirm a booking; confirm whether",n:""},
+{w:"platform",s:"阅",b:2,p:"",z:"站台",a:"—",c:"go to the platform",n:""},
+{w:"transport",s:"阅",b:2,p:"",z:"运输；交通系统",a:"—",c:"public transport",n:"trans- 跨越 + port 搬运 → 运输"},
+{w:"nevertheless",s:"阅",b:2,p:"",z:"然而；尽管如此",a:"—",c:"nevertheless",n:""},
+{w:"arrangement",s:"阅",b:2,p:"",z:"安排；约定",a:"—",c:"a one-hour arrangement",n:""},
+{w:"vulnerable",s:"阅",b:2,p:"",z:"脆弱的；易受伤的",a:"—",c:"be vulnerable to sth",n:"vulner(伤口)+-able"},
+{w:"inconvenience",s:"阅",b:2,p:"",z:"给……带来不便；不便",a:"—",c:"inconvenience sb",n:""},
+{w:"clutter",s:"阅",b:2,p:"",z:"杂物；凌乱（不可数）",a:"—",c:"a lot of clutter",n:""},
+{w:"reinforce",s:"阅",b:2,p:"",z:"加强；增援",a:"—",c:"reinforce the effect",n:"re-(再)+in-(进入)+force(力量)"},
+{w:"concept",s:"阅",b:2,p:"",z:"概念；观念",a:"—",c:"the concept of sth",n:"con-(共同)+cept(抓)"},
+{w:"incredible",s:"阅",b:2,p:"",z:"难以置信的；极好的",a:"—",c:"an incredible story",n:"in- 不 + cred 相信 + -ible，好到不敢相信"},
+{w:"performance",s:"阅",b:2,p:"",z:"表演；表现；性能",a:"—",c:"give a performance",n:"per-（彻底）+ form（形成）+-ance"},
+{w:"counterbalance",s:"阅",b:2,p:"",z:"制衡；抗衡；抵消",a:"—",c:"counterbalance to",n:"counter 相反 + balance 天平，在另一边加砝"},
+{w:"tolerate",s:"阅",b:2,p:"",z:"忍受；容忍",a:"—",c:"tolerate sth/sb",n:""},
+{w:"intermediate",s:"阅",b:2,p:"",z:"中等水平的；中级的",a:"—",c:"an intermediate level",n:""},
+{w:"overthink",s:"阅",b:2,p:"",z:"想太多；过度思考",a:"—",c:"spend too much time overthinking",n:""},
+{w:"controversial",s:"阅",b:2,p:"",z:"有争议的",a:"—",c:"a controversial view",n:"名词 controversy → 形容词 controver"},
+{w:"nuisance",s:"阅",b:2,p:"",z:"麻烦事；讨厌的东西",a:"—",c:"be treated as a nuisance",n:""},
+{w:"utilize",s:"阅",b:2,p:"",z:"利用（比 use 正式）",a:"—",c:"utilize resources",n:"util（有用）+ -ize"},
+{w:"recognize",s:"阅",b:2,p:"",z:"认出；认识到；认可",a:"—",c:"recognize sb by sth",n:"re-再 + cogn认知 + -ize"},
+{w:"acknowledge",s:"阅",b:2,p:"",z:"承认；致谢；确认收到",a:"—",c:"acknowledge that",n:"ac-朝向 + knowledge知道"},
+{w:"circumvent",s:"阅",b:2,p:"",z:"规避；绕开",a:"—",c:"circumvent the rules",n:"circum(环绕)+vent(来)"},
+{w:"intangible",s:"阅",b:2,p:"",z:"无形的；触摸不到的",a:"—",c:"intangible cultural heritage 非物质文化遗产",n:"in- 不 + tang 触摸 + -ible"},
+{w:"tackle",s:"阅",b:2,p:"",z:"应对；解决（迎难而上）",a:"—",c:"tackle a problem",n:"tack（图钉）+ -le：把问题钉死"},
+{w:"sector",s:"阅",b:2,p:"",z:"部门；（经济的）行业板块",a:"—",c:"all sectors of society / public sector",n:"sect（切割，同源词 insect、section）"},
+{w:"sensitive",s:"阅",b:2,p:"",z:"敏感的；易受影响的",a:"—",c:"be sensitive to criticism",n:"sens + -itive 倾向于……的"},
+{w:"companion",s:"阅",b:2,p:"",z:"伴侣；同伴",a:"—",c:"a long-term companion",n:""},
+{w:"complementary",s:"阅",b:2,p:"",z:"互补的；补充的",a:"—",c:"complementary skills; complementary to e",n:"com- 共同 + ple 填满"},
+{w:"passive",s:"阅",b:2,p:"",z:"被动的；消极的",a:"—",c:"passive smoking / passive resistance",n:"pass 承受"},
+{w:"premise",s:"阅",b:2,p:"",z:"前提；假定",a:"—",c:"on the premise that",n:"pre 前 + mise 送放"},
+{w:"accept",s:"阅",b:2,p:"",z:"接受（主观意愿，同意收下）",a:"—",c:"accept a gift; accept an apology",n:""},
+{w:"scattered",s:"阅",b:2,p:"",z:"零散的；分散的",a:"—",c:"be scattered on / around",n:""},
+{w:"unlikely",s:"阅",b:2,p:"",z:"不太可能的",a:"—",c:"be unlikely to do sth",n:""},
+{w:"absurd",s:"阅",b:2,p:"",z:"荒谬的；荒唐的",a:"—",c:"it is absurd to do sth",n:"ab-（离开）+ surd（声音/聋）"},
+{w:"obstacle",s:"阅",b:2,p:"",z:"障碍；阻碍",a:"—",c:"overcome obstacles",n:""},
+{w:"understandable",s:"阅",b:2,p:"",z:"通俗易懂的；可以理解的",a:"—",c:"more understandable",n:"understand + -able"},
+{w:"commit",s:"阅",b:2,p:"",z:"承诺；投入；犯（错）",a:"—",c:"commit oneself to doing",n:"com-完全 + mit送"},
+{w:"modest",s:"阅",b:2,p:"",z:"谦虚的；适度的",a:"—",c:"a modest price",n:"mod(尺度)+-est"},
+{w:"habitability",s:"阅",b:2,p:"",z:"宜居性；可居住性",a:"—",c:"the habitability of a place",n:"habit（居住）+ ability（能力）"},
+{w:"resilient",s:"阅",b:2,p:"",z:"有韧性的；能迅速恢复的",a:"—",c:"a resilient mindset",n:"re-（回）+ sil（跳，拉丁语 salire）+ -en"},
+{w:"recession",s:"阅",b:2,p:"",z:"经济衰退；不景气",a:"—",c:"fall into recession / pull out of recess",n:"re- 往回 + cess 走 + -ion，经济往回走"},
+{w:"acquire",s:"阅",b:2,p:"",z:"获得；习得；收购",a:"—",c:"acquire knowledge / acquire a company",n:"ac- 朝向 + quire 寻求，努力求来"},
+{w:"property",s:"阅",b:2,p:"",z:"财产；属性；房产",a:"—",c:"intellectual property",n:"propri 自己的 + -ty，属于自己的东西"},
+{w:"commitment",s:"阅",b:2,p:"",z:"承诺；投入",a:"—",c:"make a commitment",n:""},
+{w:"extreme",s:"阅",b:2,p:"",z:"极端的；极端",a:"—",c:"extreme weather; extreme poverty",n:"extr- 向外超出"},
+{w:"attract",s:"阅",b:2,p:"",z:"吸引",a:"—",c:"be attracted to sb; attract investment",n:"at- 朝向 + tract 拉"},
+{w:"liberal",s:"阅",b:2,p:"",z:"开明的；慷慨的；文科的",a:"—",c:"liberal arts 文科；liberal democracy",n:"liber 自由的"},
+{w:"adverse",s:"阅",b:2,p:"",z:"不利的；有害的",a:"—",c:"adverse effects; adverse weather; advers",n:"ad- 朝向 + vers 转"},
+{w:"appearance",s:"阅",b:2,p:"",z:"外表；公开露面",a:"—",c:"make a public appearance",n:"appear 出现"},
+{w:"associate",s:"阅",b:2,p:"",z:"联系；结交",a:"—",c:"associate A with B / associate oneself w",n:"as 朝向 + soci 同伴"},
+{w:"interruption",s:"阅",b:2,p:"",z:"中断；打扰",a:"—",c:"cause an interruption",n:"inter-(之间)+rupt(断)+-ion"},
+{w:"regarding",s:"阅",b:2,p:"",z:"关于（比 about 正式）",a:"—",c:"regarding this issue",n:"regard（看待）+ -ing"},
+{w:"initiative",s:"阅",b:2,p:"",z:"主动性；倡议",a:"—",c:"take the initiative",n:"in-(进入)+it(走)+-iative"},
+{w:"prestige",s:"阅",b:2,p:"",z:"威望；声望",a:"—",c:"gain prestige",n:"拉丁 praestigiae（障眼法）→ 因神奇而生的光环"},
+{w:"demographic",s:"阅",b:2,p:"",z:"人口统计的；人口结构的",a:"—",c:"demographic dividend（人口红利）",n:"demo-（人民）+ graphic（写/画）"},
+{w:"relevant",s:"阅",b:2,p:"",z:"相关的；切题的（与话题直接对应）",a:"—",c:"relevant information / relevant laws",n:"re-（再次）+ lev（举起）+ -ant"},
+{w:"cooperate",s:"阅",b:2,p:"",z:"配合；协作（各司其职，1+1=2）",a:"—",c:"cooperate with sb",n:"co-（共同）+ operate（操作、运转）"},
+{w:"solution",s:"阅",b:2,p:"",z:"解决方案；答案",a:"—",c:"a solution to the problem",n:"solut（解开）+ -ion"},
+{w:"sensible",s:"阅",b:2,p:"",z:"明智的；有判断力的",a:"—",c:"a sensible decision",n:"sense + -ible 能……的 = 有感知判断力的"},
+{w:"profession",s:"阅",b:2,p:"",z:"职业；行业",a:"—",c:"the medical profession",n:"pro- 向前/公开 + fess 说 + -ion，即当众"},
+{w:"barely",s:"阅",b:2,p:"",z:"勉强；几乎不能",a:"—",c:"barely survive",n:"悬崖边抠住石头，差一点就掉下去"},
+{w:"subsequently",s:"阅",b:2,p:"",z:"随后；接着；后来",a:"—",c:"",n:"sub- 接着 + sequ 跟随 + -ent + -ly"},
+{w:"properly",s:"阅",b:2,p:"",z:"正确地；恰当地；妥善地",a:"—",c:"properly implemented / function properly",n:"proper 合适的 + -ly"},
+{w:"concern",s:"阅",b:2,p:"",z:"关切；担忧",a:"—",c:"public concern; environmental concerns",n:""},
+{w:"context",s:"阅",b:2,p:"",z:"语境；背景；上下文",a:"—",c:"in the context of...; out of context",n:"con- 共同 + text 编织"},
+{w:"casual",s:"阅",b:2,p:"",z:"随意的；休闲的；漫不经心的",a:"—",c:"casual clothes; a casual attitude; a cas",n:"cas 联想 u 沙发"},
+{w:"strive",s:"阅",b:2,p:"",z:"奋斗；力争",a:"—",c:"strive for / strive to do",n:"strife 斗争"},
+{w:"vanish",s:"阅",b:2,p:"",z:"突然消失；绝迹",a:"—",c:"vanish into thin air",n:"van 空"},
+{w:"indeed",s:"阅",b:2,p:"",z:"确实；进而（递进）",a:"—",c:"",n:"in 内 + deed 事实"}
+];
+W=W.concat(EXTRA).concat(NOTE).concat(NEW);
+var ESSAYS=[
+{i:0,cat:"1 现象解释",t:"A1 The cost of convenience",x:"Stripped of its convenience, the short video is little more than a mirror that reflects our impatience. It has quietly rewritten the rhythm of daily life: meals are eaten to a scrolling soundtrack, and conversations pause whenever a phone lights up. The cost is rarely discussed. With attention spans shrinking year by year, deep reading has become a luxury few can afford, and the very act of choosing what to ignore has turned into the defining skill of our age. What looks like entertainment is, in effect, a business model that profits from distraction. The remedy, uncomfortable as it is, lies not in banning the screen but in reclaiming the hours it has taken.",b:["Stripped of its convenience","the defining skill of our age","lies not in banning the screen but in reclaiming"],p:["短视频正在重塑年轻人的注意力","越来越多大学生依赖即时反馈","“躺平”为何在年轻人中流行"]},
+{i:1,cat:"1 现象解释",t:"A2 Why we cannot stop scrolling",x:"No one planned to spend four hours a day on a phone. Odd as it may sound, the more information we consume, the less we actually know, because recommendation systems feed us what we already believe. Were it not for the occasional argument with a stranger online, many of us would never meet an inconvenient fact at all. The trouble is not that the technology lies; it is that it never has to. Convenience, once a servant, has quietly become a master that cuts both ways. The way out begins with a small, unglamorous act: reading something we did not choose.",b:["Odd as it may sound","Were it not for","cuts both ways"],p:["算法推荐对信息获取的影响","信息茧房是怎样形成的","深度阅读正在消失吗"]},
+{i:2,cat:"2 观点论证",t:"B1 Banning phones is not the answer",x:"Banning phones in classrooms sounds decisive, but it mistakes the symptom for the cause. A phone is a tool for escaping boredom; take it away, and boredom remains, waiting for the next distraction. What students need is not a stricter rule but a more interesting hour. Rather than confiscating devices, schools would do better to teach the one skill no app can supply: how to stay with a difficult text until it yields. It is not the technology itself but the habit it breeds that deserves our suspicion.",b:["mistakes the symptom for the cause","how to stay with a difficult text","It is not the technology itself but the habit it breeds"],p:["大学是否应该禁止课堂上使用手机","是否应该限制大学生使用社交软件","学校该不该统一管理学生作息"]},
+{i:3,cat:"2 观点论证",t:"B2 Should every student learn to code?",x:"Requiring every student to code is a popular answer to a real question. The question is not whether programming matters, but whether compulsion is the right way to teach it. A student forced through a semester of syntax will remember the syntax and forget the point. Odd as it may sound, the most valuable part of coding is the habit of breaking a vague problem into small, testable pieces, and that habit can be taught through statistics, logic, or even plain writing. Make it optional, make it excellent, and the students who need it will come.",b:["the habit of breaking a vague problem","Make it optional, make it excellent"],p:["大学生是否必须学习编程","通识教育该不该有必修课","大学是否应该实行学分制自由选课"]},
+{i:4,cat:"3 利弊对比",t:"C1 The double face of AI",x:"Artificial intelligence is neither a saviour nor a scourge; it is a tool, and tools take the shape of the hands that hold them. On the one hand, it can draft a report in seconds and diagnose an illness earlier than a tired doctor. On the other, it can flood a classroom with essays no one wrote and a marketplace with images no one made. The difference lies less in the machine than in the rules we set around it. Where transparency is demanded, AI becomes an assistant; where it is absent, it becomes a quiet counterfeit.",b:["neither a saviour nor a scourge","take the shape of the hands that hold them","Where transparency is demanded"],p:["人工智能对就业的影响利大于弊吗","线上教育的利与弊","社交媒体让沟通更好还是更差"]},
+{i:5,cat:"3 利弊对比",t:"C2 Working part-time during college",x:"Part-time work is often praised as a rehearsal for adult life, and the praise is partly deserved: it teaches punctuality, patience, and the arithmetic of a payslip. Yet a rehearsal can quietly become a substitute. Students who work twenty hours a week for rent discover, usually in the second term, that they have traded the one luxury their situation offers, which is unhurried reading. The question is therefore not whether to work but how much, and for what. Hours spent earning are not wasted; hours spent thinking are not wasted either. The art is in the balance.",b:["a rehearsal for adult life","The art is in the balance"],p:["大学生兼职的利与弊","大学生该不该创业","校园打工是否影响学业"]},
+{i:6,cat:"4 名言谚语",t:"D1 Failure is success in progress",x:"Failure is rarely the opposite of success; more often it is its tuition. Everyone who has learned anything has paid it, in rejected drafts, in papers that came back marked in red, in plans that collapsed quietly. What separates those who improve is not talent but accounting: they treat each failure as data, not as a verdict. Were it not for the discipline of asking what exactly went wrong, experience would be nothing more than a pile of accidents. Failure, once examined, stops being a verdict and becomes a receipt, proof that something was attempted.",b:["more often it is its tuition","treat each failure as data, not as a verdict","becomes a receipt"],p:["失败是成功之母","Rome was not built in a day","Where there is a will, there is a way"]},
+{i:7,cat:"4 名言谚语",t:"D2 Every cloud has a silver lining",x:"Every cloud has a silver lining, but only for those willing to look up. The saying is easy to mock, and in a bad year it can sound like a refusal to face facts. Yet the habit it describes is practical rather than sentimental: it is the discipline of asking, in the middle of a setback, what has become possible that was not possible before. With attention fixed only on the damage, the opportunity goes unnoticed. The point is not to pretend the cloud is small, but to remember that weather changes.",b:["The saying is easy to mock","practical rather than sentimental","remember that weather changes"],p:["Every coin has two sides","A friend in need is a friend indeed","The best way to predict the future is to create it"]},
+{i:8,cat:"5 图表描述",t:"E1 Reading less, scrolling more",x:"The chart tells a quiet story. Over the past five years, the time students spend reading printed books has fallen by nearly half, while the time spent on short videos has roughly doubled. The two curves cross, and the crossing is the point: what used to fill the evening has been replaced, not merely supplemented. The shift is easy to welcome, since screens are convenient and books are slow. But convenience and depth are not the same currency, and a habit lost in a graph is not easily bought back.",b:["The two curves cross","not merely supplemented","not the same currency"],p:["描述大学生每日上网时长变化","描述某市图书借阅量变化","描述毕业生就业去向变化"]},
+{i:9,cat:"5 图表描述",t:"E2 Fewer children, older country",x:"The figures are unambiguous. The number of newborns has declined for six consecutive years, while the share of people over sixty-five has climbed past fifteen percent. Read together, the two trends describe a country growing older faster than it grows richer. It is tempting to treat this as a matter of policy alone, a problem for pension offices and hospitals. In fact it reaches into daily life: who cares for the elderly, who fills the jobs, who pays the bills. Numbers rarely explain themselves, but they rarely lie either.",b:["The figures are unambiguous","climbed past fifteen percent","Numbers rarely explain themselves"],p:["描述人口老龄化趋势","描述城乡收入差距变化","描述新能源汽车销量增长"]},
+{i:10,cat:"6 对策建议",t:"F1 How to make a campus quieter",x:"A noisy campus is not solved by shouting at it. The most effective measures are unglamorous: a library that opens late, a reading room where phones are left at the door, a timetable that leaves an hour unclaimed. None of these requires a campaign; each requires a decision. What matters is that the rules be visible and consistently enforced, since a rule applied twice is a suggestion, and a rule applied every day becomes a habit. Quiet, like noise, is contagious.",b:["is not solved by shouting at it","a rule applied twice is a suggestion","Quiet, like noise, is contagious"],p:["如何改善校园学习环境","如何缓解大学生心理压力","如何提高课堂参与度"]},
+{i:11,cat:"6 对策建议",t:"F2 Making cities walkable",x:"Making a city walkable is cheaper than making it fast. A widened pavement, a row of trees, a crossing that gives pedestrians ten extra seconds, these cost little and change a great deal. The deeper obstacle is not money but habit: planners still measure success in vehicles per hour. Once the measure changes, so does the design, and once the design changes, so do the people. The lesson is unromantic but reliable. What we count is what we build, and what we build is where we end up living.",b:["cheaper than making it fast","measure success in vehicles per hour","What we count is what we build"],p:["如何建设宜居城市","如何鼓励绿色出行","如何改善城市交通拥堵"]}
+];
 var ROOTS=[
 {r:"ced / cess",m:"走",v:"一直往前走到尽头 → 让开、走开",f:"concede 让步 · proceed 前进 · recede 后退 · exceed 超过 · access 走近 · succession 接连"},
 {r:"sent / sens",m:"感觉、意识",v:"共同的意识 → 同意",f:"consent 同意 · sense 感觉 · sensitive 敏感的 · consensus 共识 · resent 怨恨（反复感觉坏）"},
@@ -289,6 +545,15 @@ if(!S.mig){
   }
   S.mig=1;save();
 }
+if(!S.mig2){
+  var _i=0;
+  for(var _w2 in S.ck){
+    var _m2=meta(_w2);
+    if(!_m2.due){_m2.rep=1;_m2.iv=0;_m2.due=Date.now()+((_i%6)+1)*10*60000;}
+    _i++;
+  }
+  S.mig2=1;save();
+}
 var tab=0, qi=null, loopTimer=null, loopIdx=0, loopShow=true;
 var app=document.getElementById("app");
 function save(){
@@ -303,7 +568,7 @@ function save(){
   }catch(e){}
 }
 function lv(w){return S.lv[w]||0;}
-function pool(){return W.filter(function(d){return (S.force||isDue(d.w))&&((S.sec||"all")==="all"||secOf(d)===S.sec);});}
+function pool(){return W.filter(function(d){return (S.force||S.all||isDue(d.w))&&((S.sec||"all")==="all"||secOf(d)===S.sec);});}
 function isDue(w){var m=S.meta[w];if(!m||!m.due)return true;return m.due<=Date.now()+43200000;}
 function dueTag(w){
   var m=S.meta[w];if(!m||!m.due)return "";
@@ -361,12 +626,15 @@ function pgroup(w){
 function secChips(){
   var S2=[["all","全部"],["阅","阅读核心"],["写","写作"],["听","听力"]];
   var h='<div class="toolbar">';
+  h+='<button class="btn mini '+(S.all?'ghost':'')+'" onclick="setAll(0)">今日</button>';
+  h+='<button class="btn mini '+(S.all?'':'ghost')+'" onclick="setAll(1)">总表</button>';
   S2.forEach(function(p){
     h+='<button class="btn mini '+((S.sec||"all")===p[0]?'':'ghost')+'" onclick="setSec(\''+p[0]+'\')">'+p[1]+'</button>';
   });
   return h+'</div>';
 }
 function setSec(s){S.sec=s;save();render();}
+function setAll(v){S.all=v;bag=[];qi=null;save();render();}
 /* ---- 1 背诵表 ---- */
 function viewList(){
   head("背诵表");
@@ -395,7 +663,7 @@ function viewList(){
   var lastKey="";
   arr.forEach(function(d){
     var done=!!S.ck[d.w], isKnown=lv(d.w)>=3;
-    if(!done&&!S.showKnown&&!isDue(d.w))return;
+    if(!done&&!S.showKnown&&!S.all&&!isDue(d.w))return;
     var key=secOf(d)==="阅"?(tierOf(d)+" · "+pgroup(d.w)):("· "+secOf(d));
     if((S.sec||"all")==="all"&&key!==lastKey){html+='<div class="zh" style="font-size:12.5px;color:var(--blue);margin:12px 2px 6px;font-weight:700">'+key+'</div>';lastKey=key;}
     var zh=S.mask&&!done?('<span class="mask" onclick="unmask(this,\''+d.w+'\')">'+d.z+'</span>'):esc(d.z);
@@ -413,7 +681,15 @@ function viewList(){
   html+='<div class="tiny">勾掉的自动沉到列表末尾｜★＝早就认识｜点单词看词根｜🔊 朗读</div>';
   app.innerHTML=html;
 }
-function tick(w){S.ck[w]=!S.ck[w];if(S.ck[w])S.lv[w]=Math.min(3,(S.lv[w]||0)+1);save();viewList();}
+function tick(w){
+  S.ck[w]=!S.ck[w];
+  if(S.ck[w]){
+    S.lv[w]=Math.min(3,(S.lv[w]||0)+1);
+    var m=meta(w);
+    if(!m.rep||m.rep<1){m.rep=1;m.iv=0;m.due=Date.now()+20*60000;}
+  }
+  save();viewList();
+}
 function markKnown(w){S.lv[w]=3;S.ck[w]=true;save();viewList();}
 function unmask(el,w){var d=W.filter(function(x){return x.w===w;})[0];if(!d)return;el.classList.remove("mask");el.textContent=d.z;}
 function toggleMask(){S.mask=!S.mask;save();viewList();}
@@ -573,26 +849,73 @@ function loopDraw(){
 function loopNext(manual){loopIdx++;if(manual){clearInterval(loopTimer);loopTimer=setInterval(function(){loopNext();},3000);}loopDraw();}
 function loopToggle(){var b=document.getElementById("lbtn");if(loopTimer){clearInterval(loopTimer);loopTimer=null;b.textContent="继续";}else{loopTimer=setInterval(function(){loopNext();},3000);b.textContent="暂停";}}
 /* ---- 5 写作 ---- */
+var cz=null;
 function viewWriting(){
-  head("写作模板");
-  var done=TP.filter(function(t){return !!S.ck[t.k];}).length;
-  var html='<div class="prog">模板已背 '+done+'/'+TP.length+' 段</div>';
-  TP.forEach(function(t){
-    var d=!!S.ck[t.k];
-    html+='<div class="row'+(d?" done":"")+'" style="align-items:flex-start">'+
-      '<div class="cb" onclick="tickT(\''+t.k+'\')">'+(d?"✓":"")+'</div>'+
-      '<div style="flex:1">'+
-        '<div class="w" style="font-size:14px">'+esc(t.t)+'</div>'+
-        '<div class="zh" style="color:#334;line-height:1.65;font-size:13.5px;margin-top:4px">'+esc(t.x)+'</div>'+
-      '</div></div>';
+  head("写作");
+  var cats={},order=[];
+  ESSAYS.forEach(function(e){ if(!cats[e.cat]){cats[e.cat]=[];order.push(e.cat);} cats[e.cat].push(e); });
+  var done=ESSAYS.filter(function(e){return !!S.ck["E"+e.i];}).length;
+  var html='<div class="prog">范文已背 '+done+'/'+ESSAYS.length+'　（勾选＝背过，点「练」做挖空）</div>';
+  order.forEach(function(c){
+    html+='<div class="zh" style="font-size:13px;color:var(--blue);font-weight:700;margin:13px 2px 6px">'+esc(c)+'</div>';
+    cats[c].forEach(function(e){
+      var d=!!S.ck["E"+e.i];
+      html+='<div class="row'+(d?" done":"")+'" style="align-items:flex-start">'+
+        '<div class="cb" onclick="tickE('+e.i+')">'+(d?"✓":"")+'</div>'+
+        '<div style="flex:1" onclick="openEssay('+e.i+')">'+
+          '<div class="w" style="font-size:14px">'+esc(e.t)+'</div>'+
+          '<div class="meta">'+e.b.length+' 处挖空　·　'+e.p.length+' 个预测题</div>'+
+        '</div>'+
+        '<div class="star" onclick="event.stopPropagation();startCloze('+e.i+')" style="font-size:13px;color:#2e5496">练</div>'+
+      '</div>';
+    });
   });
-  html+='<div class="toolbar" style="margin-top:12px">'+
-    '<button class="btn mini ghost" onclick="clearT()">清除模板勾选</button></div>';
-  html+='<div class="tiny">先背 4 个骨架段（T0–T3），再背范文；考试时骨架换词即可。<br>三个必背加分点：it is high time that + 过去式；Only in this way can we + 倒装；account for 表原因。</div>';
+  html+='<div class="tiny">点标题看全文与预测题；点「练」做挖空默写，输入英文后回车判分。</div>';
   app.innerHTML=html;
 }
-function tickT(k){S.ck[k]=!S.ck[k];save();viewWriting();}
-function clearT(){TP.forEach(function(t){delete S.ck[t.k];});save();viewWriting();}
+function tickE(i){S.ck["E"+i]=!S.ck["E"+i];save();viewWriting();}
+function openEssay(i){
+  var e=ESSAYS[i];
+  var ps=e.p.map(function(p){return '<div class="l">· '+esc(p)+'</div>';}).join("");
+  document.getElementById("sheetIn").innerHTML='<h3 style="font-size:18px">'+esc(e.t)+'</h3>'+
+    '<div class="hint">'+esc(e.cat)+'</div>'+
+    '<div class="l" style="line-height:1.75;margin-top:8px">'+esc(e.x)+'</div>'+
+    '<div class="zh" style="margin-top:12px;font-weight:700;color:var(--blue);font-size:13px">同类预测题</div>'+ps+
+    '<button class="btn" style="margin-top:12px" onclick="closeSheet();startCloze('+i+')">挖空检测</button>'+
+    '<button class="btn ghost" onclick="closeSheet()">关闭</button>';
+  document.getElementById("sheet").className="sheet on";
+}
+function startCloze(i){ cz={i:i,bl:ESSAYS[i].b.slice(),k:0,ok:0}; viewCloze(); }
+function viewCloze(){
+  head("挖空检测");
+  var e=ESSAYS[cz.i], b=cz.bl[cz.k], txt=e.x, at=txt.indexOf(b);
+  var before=at>=0?txt.slice(0,at):txt, after=at>=0?txt.slice(at+b.length):"";
+  app.innerHTML='<div class="prog">'+esc(e.t)+'　第 '+(cz.k+1)+'/'+cz.bl.length+' 空　已对 '+cz.ok+'</div>'+
+    '<div class="card" style="text-align:left;font-size:15.5px;line-height:1.85">'+
+      esc(before)+'<span style="color:#c77700;font-weight:700">［　　　］</span>'+esc(after)+'</div>'+
+    '<div style="margin-top:10px"><input id="czi" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="把这一处补充完整"></div>'+
+    '<div class="fb" id="czfb"></div>'+
+    '<div class="btns"><button class="btn" onclick="checkCloze()">检查</button>'+
+      '<button class="btn ghost" onclick="showCloze()">看答案</button></div>'+
+    '<button class="btn ghost small" style="margin-top:9px" onclick="cz=null;go(4)">退出检测</button>';
+  var inp=document.getElementById("czi");
+  if(inp){inp.focus();inp.addEventListener("keydown",function(ev){if(ev.key==="Enter")checkCloze();});}
+}
+function norm(t){return String(t).toLowerCase().replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();}
+function checkCloze(){
+  if(!cz)return;
+  var b=cz.bl[cz.k], v=document.getElementById("czi").value, fb=document.getElementById("czfb");
+  if(!v.trim()){fb.className="fb warn";fb.textContent="先写一点";return;}
+  if(norm(v)===norm(b)){ cz.ok++; fb.className="fb ok"; fb.textContent="✓ 对了"; }
+  else { fb.className="fb bad"; fb.innerHTML="✗ 原句：<b>"+esc(b)+"</b>"; }
+  setTimeout(function(){cz.k++; if(cz.k>=cz.bl.length){var s=cz.ok,t=cz.bl.length;cz=null;head("挖空检测");app.innerHTML='<div class="card"><div class="bigzh">做完了</div><div class="hint">'+s+' / '+t+'</div></div><button class="btn" onclick="go(4)">回到写作</button>';}else{viewCloze();}},900);
+}
+function showCloze(){
+  if(!cz)return;
+  var fb=document.getElementById("czfb");
+  fb.className="fb"; fb.innerHTML="原句：<b>"+esc(cz.bl[cz.k])+"</b>";
+  setTimeout(function(){cz.k++; if(cz.k>=cz.bl.length){cz=null;go(4);}else{viewCloze();}},1400);
+}
 /* ---- 6 词根 ---- */
 function viewRoots(){
   head("词根库");
@@ -606,11 +929,28 @@ function viewRoots(){
   app.innerHTML=html;
 }
 /* ---- 详情 ---- */
+
+function linkWords(t){
+  if(!t)return "";
+  return String(t).replace(/[A-Za-z][A-Za-z\-']{2,}/g,function(w){
+    var k=w.toLowerCase().replace(/[^a-z]/g,"");
+    var hit=W.filter(function(x){return x.w.toLowerCase()===k;})[0];
+    if(hit)return '<span style="color:#2e5496;border-bottom:1px dotted #2e5496" onclick="event.stopPropagation();openSheet(\''+hit.w.replace(/'/g,"\\'")+'\')">'+w+'</span>';
+    return '<span style="color:#b0302c;border-bottom:1px dotted #b0302c" onclick="event.stopPropagation();lookup(\''+k+'\')">'+w+'</span>';
+  });
+}
+function lookup(w){
+  var hit=W.filter(function(x){return x.w.toLowerCase()===w;})[0];
+  if(hit){openSheet(hit.w);return;}
+  var r=ROOTS.filter(function(o){var k=o.r.toLowerCase();return k.indexOf(w)>=0||w.indexOf(k.split(" ")[0])===0;})[0];
+  if(r){alert("「"+w+"」不在词表里。\n\n相关词根："+r.r+" ＝ "+r.m+"\n家族词："+r.f);return;}
+  alert("「"+w+"」还不在词表里，也没有对应词根。\n把你查它的那句话发我，我补进去。");
+}
 function openSheet(w){
   var d=W.filter(function(x){return x.w===w;})[0];if(!d)return;
   document.getElementById("sheetIn").innerHTML='<h3>'+esc(d.w)+'</h3><div class="hint">'+d.p+'</div>'+
     '<div class="l"><b>释义</b>'+esc(d.z)+'</div><div class="l"><b>反义</b>'+esc(d.a)+'</div>'+
-    '<div class="l"><b>搭配</b>'+esc(d.c)+'</div><div class="l"><b>词根</b>'+esc(d.n)+'</div>'+
+    '<div class="l"><b>搭配</b>'+esc(d.c)+'</div><div class="l"><b>词根</b>'+linkWords(d.n)+'</div>'+
     '<button class="btn ghost" style="margin-top:10px" onclick="speak(\''+d.w+'\')">🔊 朗读这个词</button>'+
     '<button class="btn" style="margin-top:13px" onclick="closeSheet()">知道了</button>'+
     '<button class="btn ghost" onclick="markKnown(\''+d.w+'\');closeSheet()">这个词我早就会了（不再出现）</button>';
