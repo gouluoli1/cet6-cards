@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英语词汇归档</title>
+<meta name="theme-color" content="#1f3864">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="词汇归档">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--line:#e3e8f0;--navy:#1f3864;--blue:#2e5496;--ink:#1b2230;--muted:#7a8494;--ok:#2e7d32}
+body.dark{--bg:#1e1e1e;--card:#252526;--line:#3c3c3c;--navy:#2d2d30;--blue:#569cd6;--ink:#d4d4d4;--muted:#9da5b4;--ok:#4ec9b0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:10px 14px}
+header .t{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+header .t .sp{flex:1}
+header .t button{border:none;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+header .t button.on{background:#fff;color:var(--navy);font-weight:700}
+.search{margin-top:8px;display:flex;gap:8px;align-items:center}
+.search input{flex:1;padding:9px 12px;border-radius:10px;border:none;font-size:14px;background:var(--card);color:var(--ink);outline:none}
+.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+.tabs button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:16px;padding:3px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+main{padding:12px;max-width:760px;margin:0 auto}
+.cnt{font-size:12px;color:var(--muted);margin:2px 2px 10px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;cursor:pointer}
+.w .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.w .en{font-size:19px;font-weight:700;color:var(--blue)}
+.w .ipa{font-size:12px;color:var(--muted);font-family:Consolas,Menlo,monospace}
+.w .tag{font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(46,84,150,.10);color:var(--blue)}
+body.dark .w .tag{background:rgba(86,156,214,.18)}
+.w .zh{font-size:15px;margin-top:4px}
+.w .col{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.6;font-family:Consolas,Menlo,monospace}
+.w.hidden .zh,.w.hidden .col{filter:blur(6px)}
+.w.hidden .hint{display:block}
+.hint{display:none;font-size:12px;color:var(--muted);margin-top:5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">
+    <span>英语词汇归档</span>
+    <span class="sp"></span>
+    <button id="modeBtn" class="on">背诵模式</button>
+    <button id="themeBtn">深色</button>
+  </div>
+  <div class="search"><input id="q" placeholder="搜索单词 / 中文 / 搭配……" autocomplete="off"></div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main>
+  <div class="cnt" id="cnt"></div>
+  <div id="list"></div>
+</main>
+<script>
+const RAW = `
+yield|/jiːld/|产出；让步；收益率|yield results; yield to pressure|词根
+field|/fiːld/|田地；领域；现场；v.应对|in the field of; field questions|熟词
+affirm|/əˈfɜːm/|断言；证实|the court affirmed; affirm that|词根
+havoc|/ˈhævək/|大破坏|wreak havoc on|搭配
+collapse|/kəˈlæps/|崩溃；倒塌|collapse from exhaustion|词根
+decline|/dɪˈklaɪn/|下降；婉拒|decline to comment; decline an offer|熟词
+cognitive|/ˈkɒɡnətɪv/|认知的|cognitive decline; cognitive bias|词根
+perspective|/pəˈspektɪv/|视角|from the perspective of|写作
+reverse|/rɪˈvɜːs/|反转；相反；挫折|the reverse is true; reverse the trend|词根
+wreak|/riːk/|施加（破坏、报复）|wreak havoc on（不是 wreck）|搭配
+undermine|/ˌʌndəˈmaɪn/|削弱（根基）|undermine trust|词根
+protect|/prəˈtekt/|保护|protect sb from/against sth|搭配
+succession|/səkˈseʃn/|一连串；继任|a succession of|词根
+susceptible|/səˈseptəbl/|易受影响的|susceptible to|词根
+plausible|/ˈplɔːzəbl/|貌似合理的|a plausible explanation|词根
+negligible|/ˈneɡlɪdʒəbl/|微不足道的|a negligible effect|词根
+aggravate|/ˈæɡrəveɪt/|加剧；惹恼|aggravate the problem|词根
+alleviate|/əˈliːvieɪt/|减轻|alleviate pain / poverty|词根
+mitigate|/ˈmɪtɪɡeɪt/|减轻（风险、影响）|mitigate the risk|近义
+exacerbate|/ɪɡˈzæsəbeɪt/|加剧|exacerbate inequality|近义
+prevail|/prɪˈveɪl/|盛行；占优势|prevail over; prevail in court|搭配
+embody|/ɪmˈbɒdi/|体现|embody the spirit|词根
+encompass|/ɪnˈkʌmpəs/|包含|encompass a range of|词根
+evoke|/ɪˈvəʊk/|唤起|evoke memories / a sense of|词根
+exert|/ɪɡˈzɜːt/|施加（压力、影响）|exert pressure on|词根
+formulate|/ˈfɔːmjuleɪt/|制定|formulate a policy|词根
+illustrate|/ˈɪləstreɪt/|说明|illustrate the point|词根
+imply|/ɪmˈplaɪ/|暗示|imply that ...|词根
+incorporate|/ɪnˈkɔːpəreɪt/|纳入|incorporate A into B|词根
+induce|/ɪnˈdjuːs/|引起；诱使|induce change; induce sb to do|词根
+infer|/ɪnˈfɜː/|推断|infer from|词根
+allege|/əˈledʒ/|指控（未证）|be alleged to|词根
+ascribe|/əˈskraɪb/|把……归因于|ascribe A to B|词根
+bolster|/ˈbəʊlstə/|支持；增强|bolster confidence|词根
+curtail|/kɜːˈteɪl/|削减|curtail spending|词根
+deter|/dɪˈtɜː/|遏制|deter sb from doing|词根
+hamper|/ˈhæmpə/|妨碍|hamper efforts|搭配
+presume|/prɪˈzjuːm/|推定|presume innocence; presume that|词根
+render|/ˈrendə/|使成为|render sth useless|搭配
+withstand|/wɪðˈstænd/|经受住|withstand pressure|词根
+warrant|/ˈwɒrənt/|使有必要；授权|warrant attention|词根
+outweigh|/ˌaʊtˈweɪ/|比……更重要|the benefits outweigh the risks|搭配
+overweight|/ˌəʊvəˈweɪt/|超重的|overweight luggage|易混
+remedy|/ˈremədi/|补救；疗法|the remedy lies in ...|词根
+rhythm|/ˈrɪðəm/|节奏|the rhythm of daily life|词汇
+implicit|/ɪmˈplɪsɪt/|隐含的；无保留的|implicit bias; implicit trust|词根
+explicit|/ɪkˈsplɪsɪt/|明确的|explicit instructions|词根
+premise|/ˈpremɪs/|前提|on the premise that ...|词根
+scrutiny|/ˈskruːtəni/|仔细审查|under scrutiny|词汇
+integrity|/ɪnˈteɡrəti/|正直；完整|academic integrity|词根
+dignity|/ˈdɪɡnəti/|尊严|human dignity|词汇
+esteem|/ɪˈstiːm/|敬重|hold sb in high esteem|词汇
+fragile|/ˈfrædʒaɪl/|脆弱的|fragile economy|词根
+vulnerable|/ˈvʌlnərəbl/|易受伤的；脆弱的|vulnerable to|词根
+indispensable|/ˌɪndɪˈspensəbl/|不可或缺的|indispensable to|词根
+impartial|/ɪmˈpɑːʃl/|公正的|an impartial judge|词根
+superfluous|/suːˈpɜːfluəs/|多余的|superfluous detail|词根
+address|/əˈdres/|处理；演讲|address the problem|熟词
+figure|/ˈfɪɡə(r)/|认为；人物；数字|figure out; a key figure|熟词
+subject to|/ˈsʌbdʒɪkt tə/|受制于|be subject to change|熟词
+matter|/ˈmætə(r)/|要紧|It doesn't matter.|熟词
+charge|/tʃɑːdʒ/|指控；收费|charged with fraud|熟词
+last|/lɑːst/|持续|The meeting lasted two hours.|熟词
+issue|/ˈɪʃuː/|议题；发行|the issue of poverty|熟词
+distaste|/dɪsˈteɪst/|反感|a distaste for|词根
+bedrock|/ˈbedrɒk/|根基|the bedrock of|搭配
+discriminate|/dɪˈskrɪmɪneɪt/|区分；歧视|discriminate between; against|词根
+cherish|/ˈtʃerɪʃ/|珍爱|cherish memories|词根
+trait|/treɪt/|性格特征|personality traits|词根
+cast doubt on|—|使受质疑|cast doubt on the claim|搭配
+unleash|/ʌnˈliːʃ/|释放|unleash potential|词根
+relieve|/rɪˈliːv/|减轻；免除|relieve pressure; relieved of duty|词根
+intuition|/ˌɪntjuˈɪʃn/|直觉|trust your intuition|词根
+gut|/ɡʌt/|肠子；直觉；胆量|gut feeling; have the guts|口语
+essence|/ˈesns/|本质|in essence|词根
+assert|/əˈsɜːt/|断言；维护|assert one's rights|词根
+slack|/slæk/|松弛的；萧条的|slack off; slack season|易混
+rival|/ˈraɪvl/|对手|arch-rival; rival company|词根
+reputation|/ˌrepjuˈteɪʃn/|名声|live up to one's reputation|词根
+outraged|/ˈaʊtreɪdʒd/|愤怒的|outraged at|词根
+council|/ˈkaʊnsl/|委员会|the city council|易混
+disturb|/dɪˈstɜːb/|打扰|disturb sb|词根
+degree|/dɪˈɡriː/|程度；学位；度|to some degree; by degrees|词根
+gradual|/ˈɡrædʒuəl/|逐渐的|gradual decline|词根
+scarcely|/ˈskeəsli/|几乎不|scarcely visible|近义
+relevant|/ˈreləvənt/|相关的|relevant to|词根
+intense|/ɪnˈtens/|强烈的；激烈的|intense competition|词根
+adverse|/ˈædvɜːs/|不利的|adverse effects|词根
+intrinsic|/ɪnˈtrɪnzɪk/|固有的|intrinsic value|词根
+inherent|/ɪnˈhɪərənt/|固有的|inherent in|词根
+genuine|/ˈdʒenjuɪn/|真正的；真诚的|genuine concern|词根
+legacy|/ˈleɡəsi/|遗产；遗留|the legacy of|词根
+perpetuate|/pəˈpetʃueɪt/|使延续|perpetuate inequality|词根
+permissive|/pəˈmɪsɪv/|纵容的|permissive parenting|词根
+permissible|/pəˈmɪsəbl/|可允许的|permissible|易混
+envy|/ˈenvi/|羡慕；嫉妒|envy of; envious of|词根
+coherence|/kəʊˈhɪərəns/|连贯性|coherence of an essay|词根
+cohesion|/kəʊˈhiːʒn/|凝聚力|social cohesion|易混
+adolescence|/ˌædəˈlesns/|青春期|during adolescence|词根
+conceive|/kənˈsiːv/|构想；怀孕|conceivably|词根
+percent|/pəˈsent/|百分比（带数字）|30 percent|易混
+percentage|/pəˈsentɪdʒ/|百分比（不带数字）|a high percentage|易混
+feasible|/ˈfiːzəbl/|可行的|feasibility study|词根
+prime|/praɪm/|首要的；全盛期|prime concern; in one's prime|词根
+pragmatic|/præɡˈmætɪk/|务实的|pragmatic approach|词根
+stubbornly|/ˈstʌbənli/|固执地；居高不下|stubbornly high|词汇
+discipline|/ˈdɪsəplɪn/|纪律；学科|academic discipline|词根
+insight|/ˈɪnsaɪt/|洞察力|gain insight into|词根
+provoke|/prəˈvəʊk/|激起；挑衅|provoke debate|词根
+trigger|/ˈtrɪɡə(r)/|触发|trigger a reaction|熟词
+spark|/spɑːk/|引发；火花|spark a debate|词汇
+streaming|/ˈstriːmɪŋ/|流媒体|streaming platform|词汇
+streamer|/ˈstriːmə(r)/|主播；彩带|live streamer|口语
+exploit|/ɪkˈsplɔɪt/|利用；剥削|exploit opportunities|词根
+solitude|/ˈsɒlɪtjuːd/|孤独|in solitude|词根
+solitary|/ˈsɒlətri/|独自的；孤独的|solitary figure|词根
+default|/dɪˈfɔːlt/|违约；默认|default on a loan; by default|熟词
+betray|/bɪˈtreɪ/|背叛；流露|betray no emotion|词根
+alert|/əˈlɜːt/|警觉的；警报|alert sb to|词根
+prudent|/ˈpruːdnt/|审慎的；有远见的|prudent decision|词根
+obsessed|/əbˈsest/|痴迷的|be obsessed with|词根
+indulge|/ɪnˈdʌldʒ/|放纵；沉溺|indulge in|词汇
+immersive|/ɪˈmɜːsɪv/|沉浸式的|immersive experience|词根
+aggressive|/əˈɡresɪv/|好斗的；积极进取的|aggressive marketing|词根
+radical|/ˈrædɪkl/|彻底的；激进的|radical reform|词根
+summit|/ˈsʌmɪt/|山顶；峰会|a summit meeting|易混
+peak|/piːk/|尖峰；峰值；v.达到顶峰|peak hours; peak at|词汇
+odds|/ɒdz/|几率；不和|at odds with; the odds of|词汇
+odd|/ɒd/|奇怪的；奇数的；零星的|odd times; odd numbers|一词多义
+fortune|/ˈfɔːtʃuːn/|财富；运气|make a fortune|词根
+destiny|/ˈdestəni/|命运|Destiny is what's meant to be.|词汇
+fate|/feɪt/|命运|by fate|词汇
+purity|/ˈpjʊərəti/|纯净|purity of|词根
+rarity|/ˈreərəti/|稀有物|a rarity|词根
+indifferent|/ɪnˈdɪfrənt/|漠不关心的；平庸的|indifferent to|词根
+estimate|/ˈestɪmeɪt/|估计|It is estimated that; a rough estimate|词汇
+offensive|/əˈfensɪv/|冒犯的；进攻的|offensive remarks|词根
+scan|/skæn/|扫描；浏览|scan the page|词汇
+hint|/hɪnt/|暗示|a subtle hint|词汇
+cue|/kjuː/|提示|on cue|词汇
+plateau|/ˈplætəʊ/|高原；停滞期|growth plateau|词汇
+diligent|/ˈdɪlɪdʒənt/|勤奋的|diligent student|词汇
+slacken|/ˈslækən/|放松；放缓|slacken off|词根
+transient|/ˈtrænziənt/|短暂的；流动的|transient population|词根
+barely|/ˈbeəli/|几乎不（adv.）|barely visible|易错
+trace|/treɪs/|痕迹；追溯；描摹|trace back to; without a trace|易混
+track|/træk/|轨迹；跟踪|keep track of; track down|易混
+workhouse|/ˈwɜːkhaʊs/|济贫院；习艺所|（不是孤儿院 orphanage）|词汇
+illusion|/ɪˈluːʒn/|错觉；幻觉|optical illusion|词根
+illusory|/ɪˈluːsəri/|虚幻的|illusory sense of security|词根
+monitor|/ˈmɒnɪtə(r)/|监控；班长|monitor progress|词根
+surveillance|/sɜːˈveɪləns/|监视|under surveillance|词根
+operate|/ˈɒpəreɪt/|操作；经营；动手术|operate on sb|词汇
+operational|/ˌɒpəˈreɪʃənl/|运营的；可使用的|operational costs|易混
+operative|/ˈɒpərətɪv/|起作用的|the operative word|易混
+supervise|/ˈsuːpəvaɪz/|监督；指导|supervise a team|词根
+sponsor|/ˈspɒnsə(r)/|赞助商；发起；赞助|sponsor a team|词根
+complication|/ˌkɒmplɪˈkeɪʃn/|并发症；复杂情况|a complication|词汇
+equivalence|/ɪˈkwɪvələns/|对等|equivalent to|词汇
+righteousness|/ˈraɪtʃəsnəs/|正直；正义|sense of justice（正义感）|易错
+monarch|/ˈmɒnək/|君主|constitutional monarch|词根
+monarchy|/ˈmɒnəki/|君主制|constitutional monarchy|词根
+reign|/reɪn/|统治；在位|reign over|易混
+throne|/θrəʊn/|王座；王位|ascend the throne|词汇
+sovereign|/ˈsɒvrɪn/|君主；有主权的|sovereign state|词根
+take on|—|承担|take on a duty / role|搭配
+integrate|/ˈɪntɪɡreɪt/|整合|integrate into|词根
+disintegration|/dɪsˌɪntɪˈɡreɪʃn/|分裂；解体|disintegration|词根
+upright|/ˈʌpraɪt/|直立的；正直的|upright citizen|词汇
+dearth|/dɜːθ/|缺乏|a dearth of|词根
+unsettling|/ʌnˈsetlɪŋ/|令人不安的|unsettling news|词根
+abuse|/əˈbjuːz/|滥用；虐待|abuse of power|词根
+initial|/ɪˈnɪʃl/|最初的|initial reaction|词根
+initiate|/ɪˈnɪʃieɪt/|发起|initiate a project|词根
+initiative|/ɪˈnɪʃətɪv/|主动性；倡议|take the initiative|词根
+preliminary|/prɪˈlɪmɪnəri/|初步的|preliminary results|词根
+institute|/ˈɪnstɪtjuːt/|设立；研究所|institute a policy|词根
+innocent|/ˈɪnəsnt/|无罪的；天真的|innocent of|词根
+penalty|/ˈpenəlti/|处罚；点球|the penalty for|词根
+quest|/kwest/|追求|in quest of|词根
+circulation|/ˌsɜːkjuˈleɪʃn/|发行量；循环|in circulation|词根
+appreciate|/əˈpriːʃieɪt/|感激；增值|I would appreciate it if ...|词汇
+gratitude|/ˈɡrætɪtjuːd/|感激|express gratitude|词根
+distinction|/dɪˈstɪŋkʃn/|区别；卓越|make a distinction|词根
+aggregate|/ˈæɡrɪɡət/|合计；聚集|aggregate demand|词根
+aggregation|/ˌæɡrɪˈɡeɪʃn/|聚合|data aggregation|词根
+relentless|/rɪˈlentləs/|不停的；无情的|relentless pressure|词根
+masterpiece|/ˈmɑːstəpiːs/|杰作|a masterpiece|词汇
+convert|/kənˈvɜːt/|转化|convert A into B|词根
+divert|/daɪˈvɜːt/|转移；绕道|divert attention|词根
+invert|/ɪnˈvɜːt/|倒置|invert the order|词根
+underused|/ˌʌndəˈjuːzd/|未被充分利用的|underused resource|词汇
+probe|/prəʊb/|探查|probe into|词汇
+biotic|/baɪˈɒtɪk/|生物的|biotic community|词根
+subtle|/ˈsʌtl/|微妙的；含蓄的|subtle difference|词根
+delicate|/ˈdelɪkət/|微妙的；精致的；易碎的|delicate situation|词汇
+fluctuate|/ˈflʌktʃueɪt/|波动|fluctuating prices|词根
+afloat|/əˈfləʊt/|漂浮；维持运营|stay afloat|词汇
+in effect|—|实际上|in effect = in fact|搭配
+in essence|—|本质上|in essence|写作
+cast doubt on|—|使受质疑|cast doubt on|写作
+get things done|—|把事办成|get things done（不是 down）|易错
+as a condition of|—|作为……的条件|as a condition of|易错
+odds and ends|—|零碎东西|odds and ends|搭配
+on the ropes|—|濒临失败|on the ropes|搭配
+put a premium on|—|珍视|put a premium on|搭配
+run counter to|—|与……背道而驰|run counter to|搭配
+the trick is to|—|诀窍是|The trick is to ...|口语
+It is A, not B, that ...|—|是A而不是B才……（强调句）|It is persistence, not talent, that decides success.|句式
+What looks like A is, in effect, B|—|看似A，实际上是B|What looks like entertainment is, in effect, a business model that profits from distraction.|句式
+The remedy lies not in A but in B|—|解药在于B而不在A|The remedy, uncomfortable as it is, lies not in banning the screen but in reclaiming the hours.|句式
+Stripped of its A, B is little more than C|—|剥去A，B不过是C|Stripped of its convenience, AI is little more than a mirror that reflects our impatience.|句式
+It has quietly rewritten the rhythm of ...|—|它悄悄改写了……的节奏|It has quietly rewritten the rhythm of daily life.|句式
+It could be argued that ...|—|可以说（缓和语气）|It could be argued that the policy has failed.|句式
+It is advisable to do ...|—|做……是明智的|It is advisable to follow the FSA advice.|句式
+The less you X, the more Y you are|—|越是X，越Y|The less you try to impress, the more impressive you are.|句式
+The odds of X are growing|—|X的可能性在增大|The odds of a long, nasty recession are growing.|句式
+be to do（表目的）|—|（过去）意图/打算做|It was to ruin lives in the quest for circulation.|句式
+believe in X as Y|—|把X当作Y来信仰|These men believed in journalism as a calling.|句式
+X, not Y, does Z|—|X而非Y做了Z|Processing and aggregation, not the mere possession of bits, give the data value.|句式
+I would appreciate it if ...|—|若……将不胜感激（书信）|I would appreciate it so much if you could accept our invitation.|句式
+It is high time that we did ...|—|该是……的时候了（倡议）|It is high time that we took action.|句式
+The figures are not destiny, but they are a warning|—|数据不是宿命，而是警告（图表收尾）|The figures are not destiny, but they are a warning.|句式
+In the grand scheme of things, ...|—|从全局来看|In the grand scheme of things, one bad grade doesn't matter.|句式
+A is inherent in B|—|A是B的固有属性|Commitment is inherent in any genuinely loving relationship.|句式
+Fashion you can buy, but style you possess|—|时尚可买，风格自有|对比金句|句式
+decline to be more specific about ...|—|拒绝说得更具体|She declined to be more specific about the reasons.|句式
+It is not obvious how ...|—|……如何……并不明显|It is not obvious how the capacity suits one to answer questions.|句式
+The cost is rarely discussed|—|代价很少有人谈（转折短句）|The cost is rarely discussed.|句式
+These results suggest that ...|—|这些结果表明|These results suggest that ...|句式
+It was not to A, to B or to C|—|不是为A、B或C|三个不定式并列被 not 否定|句式
+X is what's meant to be|—|X是命中注定|Destiny is what's meant to be.|句式
+may well + do|—|完全有理由……|Retailers may well expect to rake in profits.|句式
+so do / so does|—|……也是如此（倒装）|Challenges abound, so do opportunities.|句式
+A is the envy of B|—|A是B羡慕的对象|Their success was the envy of the industry.|句式
+`;
+const rows = RAW.trim().split('\n').map(l => l.split('|'));
+const DATA = rows.map(r => ({w:r[0], ipa:r[1], zh:r[2], col:r[3]||'', tag:r[4]||'词汇'}));
+const TAGS = ['全部','句式','词根','熟词','易混','搭配','写作','口语','近义','词汇','易错'];
+let tag = '全部', hide = true, q = '';
+const qEl = document.getElementById('q'), listEl = document.getElementById('list'), cntEl = document.getElementById('cnt');
+const tabsEl = document.getElementById('tabs');
+tabsEl.innerHTML = TAGS.map(t => `<button data-t="${t}" class="${t===tag?'on':''}">${t}</button>`).join('');
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tag = b.dataset.t;
+  [...tabsEl.children].forEach(x => x.classList.toggle('on', x.dataset.t === tag));
+  draw();
+});
+qEl.addEventListener('input', () => { q = qEl.value.trim().toLowerCase(); draw(); });
+document.getElementById('themeBtn').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('vocab_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+});
+document.getElementById('modeBtn').addEventListener('click', () => {
+  hide = !hide; document.getElementById('modeBtn').classList.toggle('on', hide);
+  document.getElementById('modeBtn').textContent = hide ? '背诵模式' : '浏览模式';
+  draw();
+});
+if (localStorage.getItem('vocab_theme') === 'dark') document.body.classList.add('dark');
+
+function draw(){
+  const list = DATA.filter(d => (tag === '全部' || d.tag === tag) &&
+    (!q || (d.w + d.zh + d.col).toLowerCase().includes(q)));
+  cntEl.textContent = `${list.length} / ${DATA.length} 条` + (hide ? ' · 点击卡片显示释义' : '');
+  listEl.innerHTML = list.map((d, i) =>
+    `<div class="w ${hide?'hidden':''}" data-i="${i}" onclick="this.classList.toggle('hidden')">
+      <div class="head"><span class="en"${d.tag==='句式'?' style="font-size:15px"':''}>${d.w}</span><span class="ipa">${d.ipa}</span><span class="tag">${d.tag}</span></div>
+      <div class="zh">${d.zh}</div>
+      <div class="col">${d.col.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>
+      <div class="hint">点击显示</div>
+    </div>`).join('');
+}
+draw();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
