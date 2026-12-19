@@ -1,61 +1,175 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>英语词汇归档</title>
-<meta name="theme-color" content="#1f3864">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>vocab.cpp — 词汇</title>
+<meta name="theme-color" content="#1e1e1e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="词汇归档">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="词汇">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--line:#e3e8f0;--navy:#1f3864;--blue:#2e5496;--ink:#1b2230;--muted:#7a8494;--ok:#2e7d32}
-body.dark{--bg:#1e1e1e;--card:#252526;--line:#3c3c3c;--navy:#2d2d30;--blue:#569cd6;--ink:#d4d4d4;--muted:#9da5b4;--ok:#4ec9b0}
+:root{
+  --bg:#1e1e1e;--panel:#252526;--panel2:#2d2d30;--line:#3c3c3c;--ink:#d4d4d4;--dim:#9da5b4;
+  --kw:#569cd6;--str:#ce9178;--cmt:#6a9955;--num:#b5cea8;--fn:#dcdcaa;--ac:#4ec9b0;--bad:#f14c4c;--warn:#d19a66;
+  --btn:#3a3a3f;--btnbd:#4a4a4f;--hl:#264f78;
+}
+body.light{
+  --bg:#f5f7fb;--panel:#ffffff;--panel2:#eef1f7;--line:#e3e8f0;--ink:#1b2230;--dim:#5b6475;
+  --kw:#1f5aa8;--str:#a0522d;--cmt:#6b7f3a;--num:#2e7d32;--fn:#8a6d00;--ac:#1b7a6b;--bad:#b0302c;--warn:#b26a00;
+  --btn:#ffffff;--btnbd:#cfd8e6;--hl:#dbe8f8;
+}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
-header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:10px 14px}
-header .t{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-header .t .sp{flex:1}
-header .t button{border:none;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
-header .t button.on{background:#fff;color:var(--navy);font-weight:700}
-.search{margin-top:8px;display:flex;gap:8px;align-items:center}
-.search input{flex:1;padding:9px 12px;border-radius:10px;border:none;font-size:14px;background:var(--card);color:var(--ink);outline:none}
-.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
-.tabs button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:16px;padding:3px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
-.tabs button.on{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
-main{padding:12px;max-width:760px;margin:0 auto}
-.cnt{font-size:12px;color:var(--muted);margin:2px 2px 10px}
-.w{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;cursor:pointer}
-.w .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.w .en{font-size:19px;font-weight:700;color:var(--blue)}
-.w .ipa{font-size:12px;color:var(--muted);font-family:Consolas,Menlo,monospace}
-.w .tag{font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(46,84,150,.10);color:var(--blue)}
-body.dark .w .tag{background:rgba(86,156,214,.18)}
-.w .zh{font-size:15px;margin-top:4px}
-.w .col{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.6;font-family:Consolas,Menlo,monospace}
-.w.hidden .zh,.w.hidden .col{filter:blur(6px)}
-.w.hidden .hint{display:block}
-.hint{display:none;font-size:12px;color:var(--muted);margin-top:5px}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Consolas,"Cascadia Code","JetBrains Mono",Menlo,"PingFang SC","Microsoft YaHei",monospace;display:flex;flex-direction:column;height:100%}
+header{background:var(--panel2);border-bottom:1px solid var(--line);flex:0 0 auto}
+.titlebar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.dots{display:flex;gap:5px;margin-right:4px}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f56}.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.titlebar .file{color:var(--dim)}
+.titlebar .sp{flex:1}
+button.ui{font-size:12px;padding:4px 9px;border:1px solid var(--btnbd);background:var(--btn);color:var(--ink);border-radius:5px;cursor:pointer;font-family:inherit}
+button.ui:hover{filter:brightness(1.12)}
+button.ui.on{background:var(--hl);border-color:var(--kw);color:var(--ink)}
+.tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--line);background:var(--panel)}
+.tabs button{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--dim);padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--kw);font-weight:700}
+main{flex:1;overflow-y:auto;position:relative}
+.sec{display:none;padding:12px 12px 60px;max-width:860px;margin:0 auto}
+.sec.on{display:block}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+input.search{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--btnbd);background:var(--panel);color:var(--ink);border-radius:5px;font-family:inherit;font-size:13px;outline:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:11.5px;padding:3px 9px;border:1px solid var(--line);border-radius:12px;color:var(--dim);cursor:pointer}
+.chip.on{background:var(--hl);color:var(--ink);border-color:var(--kw)}
+.progress{height:6px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:1;min-width:80px}
+.progress i{display:block;height:100%;background:var(--ac);width:0}
+.meta{font-size:12px;color:var(--dim)}
+/* source lines */
+.row{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.6}
+.row:hover{background:var(--panel)}
+.ln{color:var(--num);opacity:.75;min-width:30px;text-align:right;font-size:12px;user-select:none}
+.cb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1.5px solid var(--btnbd);border-radius:3px;margin-top:3px;cursor:pointer;background:transparent;flex:0 0 15px}
+.cb:checked{background:var(--ac);border-color:var(--ac)}
+.row .body{flex:1;min-width:0}
+.row .l1{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.row .w{color:var(--kw);font-weight:700;font-size:14.5px}
+.row .ipa{color:var(--dim);font-size:11.5px}
+.row .tag{font-size:11px;color:var(--fn)}
+.row .zh{color:var(--str);margin-top:1px}
+.row .col{color:var(--cmt);font-size:12px;margin-top:1px}
+.row.done .w,.row.done .zh,.row.done .col{text-decoration:line-through;opacity:.45}
+.row.hide .zh,.row.hide .col{filter:blur(5px)}
+/* SRS card */
+.srs-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:18px 16px;text-align:center;min-height:150px}
+.card .en{font-size:30px;font-weight:700;color:var(--kw)}
+.card .ipa{color:var(--dim);font-size:13px;margin-top:4px}
+.card .zh{color:var(--str);font-size:18px;margin-top:14px;min-height:24px}
+.card .col{color:var(--cmt);font-size:13px;margin-top:8px;min-height:20px}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btns button{min-width:96px;padding:9px 12px;font-size:14px;border-radius:7px}
+.b-no{border-color:var(--bad)!important;color:var(--bad)!important}
+.b-fuzzy{border-color:var(--warn)!important;color:var(--warn)!important}
+.b-know{border-color:var(--ac)!important;color:var(--ac)!important}
+.hide-ans .zh,.hide-ans .col{filter:blur(6px)}
+/* carousel */
+.car{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:24px 16px;text-align:center}
+.car .en{font-size:34px;font-weight:700;color:var(--kw)}
+.car .ipa{color:var(--dim);font-size:14px;margin-top:4px}
+.car .zh{color:var(--str);font-size:20px;margin-top:18px}
+.car .col{color:var(--cmt);font-size:14px;margin-top:10px}
+.car.hide-ans .zh,.car.hide-ans .col{filter:blur(7px)}
+/* misc */
+#toTop{position:fixed;right:16px;bottom:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--btnbd);background:var(--panel);color:var(--ink);font-size:17px;display:none;z-index:20;cursor:pointer}
+#toTop.show{display:block}
+.empty{color:var(--dim);padding:20px;text-align:center;font-size:13px}
+.stats{display:flex;gap:6px;font-size:12px;color:var(--dim);align-items:center;flex-wrap:wrap}
+.stats b{color:var(--ink)}
+hr{border:none;border-top:1px solid var(--line);margin:12px 0}
 </style>
 </head>
 <body>
 <header>
-  <div class="t">
-    <span>英语词汇归档</span>
+  <div class="titlebar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="file">vocab.cpp</span>
     <span class="sp"></span>
-    <button id="modeBtn" class="on">背诵模式</button>
-    <button id="themeBtn">深色</button>
+    <button id="themeBtn" class="ui">☾</button>
   </div>
-  <div class="search"><input id="q" placeholder="搜索单词 / 中文 / 搭配……" autocomplete="off"></div>
-  <div class="tabs" id="tabs"></div>
+  <div class="tabs" id="tabs">
+    <button data-v="list" class="on">清单</button>
+    <button data-v="srs">背词</button>
+    <button data-v="car">轮播</button>
+  </div>
 </header>
-<main>
-  <div class="cnt" id="cnt"></div>
-  <div id="list"></div>
+<main id="main">
+  <!-- 清单 -->
+  <section class="sec on" id="sec-list">
+    <div class="toolbar">
+      <input class="search" id="q" placeholder="搜索 单词 / 中文 / 搭配 …">
+      <button class="ui" id="hideBtn">显示释义</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="toolbar">
+      <span class="meta" id="listMeta"></span>
+      <div class="progress"><i id="masterBar"></i></div>
+    </div>
+    <div id="list"></div>
+  </section>
+  <!-- 背词 -->
+  <section class="sec" id="sec-srs">
+    <div class="srs-top">
+      <span class="stats" id="srsStats"></span>
+      <span style="flex:1"></span>
+      <label class="meta">每日新词
+        <input id="daily" type="number" min="0" max="200" style="width:56px;padding:3px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px;font-family:inherit">
+      </label>
+    </div>
+    <div class="card hide-ans" id="card">
+      <div class="en" id="cEn">—</div>
+      <div class="ipa" id="cIpa"></div>
+      <div class="zh" id="cZh"></div>
+      <div class="col" id="cCol"></div>
+    </div>
+    <div class="btns">
+      <button class="ui" id="showBtn">显示答案</button>
+    </div>
+    <div class="btns" id="rateBtns" style="display:none">
+      <button class="ui b-no" data-r="no">不认识</button>
+      <button class="ui b-fuzzy" data-r="fuzzy">模糊</button>
+      <button class="ui b-know" data-r="know">认识</button>
+    </div>
+    <p class="meta" style="text-align:center;margin-top:12px">
+      记忆曲线：<span id="curveText"></span><br>点“不认识”10 分钟后重现；模糊 30 分钟；认识按 20分钟→2小时→1天→2天→4天→7天→15天… 递增
+    </p>
+  </section>
+  <!-- 轮播 -->
+  <section class="sec" id="sec-car">
+    <div class="toolbar">
+      <button class="ui" id="carPrev">← 上一张</button>
+      <button class="ui" id="carPlay">▶ 自动轮播</button>
+      <button class="ui" id="carNext">下一张 →</button>
+      <label class="meta">间隔
+        <select id="carSpeed" style="background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px;padding:2px;font-family:inherit">
+          <option value="4">4 秒</option><option value="6" selected>6 秒</option><option value="10">10 秒</option>
+        </select>
+      </label>
+      <label class="meta"><input type="checkbox" id="carHide" checked> 先遮释义</label>
+    </div>
+    <div class="car hide-ans" id="carBox">
+      <div class="en" id="carEn"></div>
+      <div class="ipa" id="carIpa"></div>
+      <div class="zh" id="carZh"></div>
+      <div class="col" id="carCol"></div>
+    </div>
+    <p class="meta" style="text-align:center;margin-top:8px" id="carMeta"></p>
+  </section>
 </main>
+<button id="toTop" title="回到顶部">↑</button>
+
 <script>
 const RAW = `
 yield|/jiːld/|产出；让步；收益率|yield results; yield to pressure|词根
@@ -294,47 +408,202 @@ may well + do|—|完全有理由……|Retailers may well expect to rake in pro
 so do / so does|—|……也是如此（倒装）|Challenges abound, so do opportunities.|句式
 A is the envy of B|—|A是B羡慕的对象|Their success was the envy of the industry.|句式
 `;
-const rows = RAW.trim().split('\n').map(l => l.split('|'));
-const DATA = rows.map(r => ({w:r[0], ipa:r[1], zh:r[2], col:r[3]||'', tag:r[4]||'词汇'}));
-const TAGS = ['全部','句式','词根','熟词','易混','搭配','写作','口语','近义','词汇','易错'];
-let tag = '全部', hide = true, q = '';
-const qEl = document.getElementById('q'), listEl = document.getElementById('list'), cntEl = document.getElementById('cnt');
-const tabsEl = document.getElementById('tabs');
-tabsEl.innerHTML = TAGS.map(t => `<button data-t="${t}" class="${t===tag?'on':''}">${t}</button>`).join('');
-tabsEl.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  tag = b.dataset.t;
-  [...tabsEl.children].forEach(x => x.classList.toggle('on', x.dataset.t === tag));
-  draw();
-});
-qEl.addEventListener('input', () => { q = qEl.value.trim().toLowerCase(); draw(); });
-document.getElementById('themeBtn').addEventListener('click', () => {
-  document.body.classList.toggle('dark');
-  localStorage.setItem('vocab_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-});
-document.getElementById('modeBtn').addEventListener('click', () => {
-  hide = !hide; document.getElementById('modeBtn').classList.toggle('on', hide);
-  document.getElementById('modeBtn').textContent = hide ? '背诵模式' : '浏览模式';
-  draw();
-});
-if (localStorage.getItem('vocab_theme') === 'dark') document.body.classList.add('dark');
+const DATA = RAW.trim().split('\n').map(l => l.split('|')).map(r => ({w:r[0], ipa:r[1], zh:r[2], col:r[3]||'', tag:r[4]||'词汇'}));
 
-function draw(){
-  const list = DATA.filter(d => (tag === '全部' || d.tag === tag) &&
+/* ---------- 状态 ---------- */
+const SKEY='vocab_state_v2', CKEY='vocab_cfg_v2';
+let st = {}; try { st = JSON.parse(localStorage.getItem(SKEY)||'{}'); } catch { st = {}; }
+let cfg = { daily:20, theme:'dark', hidden:true };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(CKEY)||'{}')); } catch {}
+const saveSt = () => localStorage.setItem(SKEY, JSON.stringify(st));
+const saveCfg = () => localStorage.setItem(CKEY, JSON.stringify(cfg));
+function S(w){
+  if (!st[w]) st[w] = { rep:0, due:0, seen:0, right:0, wrong:0, mastered:false, first:'', last:0 };
+  return st[w];
+}
+const DAY = 86400000;
+function today(){ const d = new Date(); const p = n => String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+const T = today();
+const STEPS_MS = [20/1440*DAY, 2/24*DAY, 1*DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY, 30*DAY, 60*DAY, 120*DAY];
+
+/* ---------- 视图 ---------- */
+let view = 'list', q = '', tag = '全部', chips = ['全部','词根','熟词','易混','搭配','写作','句式','口语'];
+const $ = id => document.getElementById(id);
+const mainEl = $('main');
+
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  view = b.dataset.v;
+  ['list','srs','car'].forEach(v => { const s = $('sec-'+v); if (s) s.classList.toggle('on', v === view); });
+  if (view === 'srs') loadCard(); if (view === 'car') loadCar();
+}));
+
+/* ---------- 主题 ---------- */
+function applyTheme(t){
+  document.body.classList.toggle('light', t === 'light');
+  $('themeBtn').textContent = t === 'light' ? '☀' : '☾';
+  cfg.theme = t; saveCfg();
+}
+applyTheme(cfg.theme);
+$('themeBtn').addEventListener('click', () => applyTheme(cfg.theme === 'dark' ? 'light' : 'dark'));
+
+/* ---------- 清单 ---------- */
+$('chips') && (function(){
+  const el = $('chips');
+  el.innerHTML = chips.map(c => `<span class="chip${c===tag?' on':''}" data-t="${c}">${c}</span>`).join('');
+  el.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    tag = c.dataset.t;
+    el.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.t === tag));
+    drawList();
+  });
+})();
+$('q').addEventListener('input', () => { q = $('q').value.trim().toLowerCase(); drawList(); });
+
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function drawList(){
+  const items = DATA.filter(d => (tag === '全部' || d.tag === tag) &&
     (!q || (d.w + d.zh + d.col).toLowerCase().includes(q)));
-  cntEl.textContent = `${list.length} / ${DATA.length} 条` + (hide ? ' · 点击卡片显示释义' : '');
-  listEl.innerHTML = list.map((d, i) =>
-    `<div class="w ${hide?'hidden':''}" data-i="${i}" onclick="this.classList.toggle('hidden')">
-      <div class="head"><span class="en"${d.tag==='句式'?' style="font-size:15px"':''}>${d.w}</span><span class="ipa">${d.ipa}</span><span class="tag">${d.tag}</span></div>
-      <div class="zh">${d.zh}</div>
-      <div class="col">${d.col.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>
-      <div class="hint">点击显示</div>
-    </div>`).join('');
+  const mastered = items.filter(d => S(d.w).mastered).length;
+  const totalM = Object.values(st).filter(s => s.mastered).length;
+  $('masterBar').style.width = (DATA.length ? totalM / DATA.length * 100 : 0) + '%';
+  $('listMeta').textContent = `${items.length}/${DATA.length} 条 · 已掌握 ${totalM}`;
+  const sorted = items.slice().sort((a, b) => (S(a.w).mastered ? 1 : 0) - (S(b.w).mastered ? 1 : 0));
+  let n = 0;
+  $('list').innerHTML = sorted.map(d => {
+    n++;
+    const s = S(d.w);
+    return `<div class="row${s.mastered?' done':''}${cfg.hidden?' hide':''}" data-w="${esc(d.w)}">
+      <span class="ln">${String(n).padStart(3,'0')}</span>
+      <input type="checkbox" class="cb" ${s.mastered?'checked':''}>
+      <div class="body">
+        <div class="l1"><span class="w">${esc(d.w)}</span><span class="ipa">${esc(d.ipa)}</span><span class="tag">${esc(d.tag)}</span></div>
+        <div class="zh">${esc(d.zh)}</div>
+        <div class="col">${esc(d.col)}</div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">没有匹配的词条</div>';
 }
-draw();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+$('list').addEventListener('click', e => {
+  const cb = e.target.closest('.cb');
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const w = row.dataset.w;
+  if (cb) { S(w).mastered = cb.checked; saveSt(); drawList(); return; }
+  if (e.target.closest('.cb')) return;
+  // 点击行：切换该行释义（列表级隐藏时）
+  row.classList.toggle('hide');
+});
+$('hideBtn').addEventListener('click', () => {
+  cfg.hidden = !cfg.hidden; saveCfg();
+  $('hideBtn').textContent = cfg.hidden ? '显示释义' : '隐藏释义';
+  $('hideBtn').classList.toggle('on', !cfg.hidden);
+  drawList();
+});
+$('hideBtn').textContent = cfg.hidden ? '显示释义' : '隐藏释义';
+$('hideBtn').classList.toggle('on', !cfg.hidden);
+
+/* ---------- 背词 ---------- */
+let cur = null;
+function dueCount(){ const now = Date.now(); return DATA.filter(d => { const s = st[d.w]; return s && s.seen && s.due <= now && !s.mastered; }).length; }
+function newTodayCount(){ return Object.values(st).filter(s => s.first === T).length; }
+function pickNext(){
+  const now = Date.now();
+  const due = DATA.filter(d => { const s = st[d.w]; return s && s.seen && s.due <= now && !s.mastered; });
+  if (due.length) { due.sort((a,b) => S(a.w).due - S(b.w).due); return due[0]; }
+  if (newTodayCount() < cfg.daily) {
+    const fresh = DATA.filter(d => !st[d.w] || !st[d.w].seen);
+    if (fresh.length) return fresh[0];
+  }
+  return null;
 }
+function loadCard(){
+  $('daily').value = cfg.daily;
+  $('srsStats').innerHTML = `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · <b>${Object.values(st).filter(s=>s.mastered).length}</b> 已掌握`;
+  cur = pickNext();
+  if (!cur) {
+    $('cEn').textContent = '✓ 今天完成';
+    $('cIpa').textContent = ''; $('cZh').textContent = ''; $('cCol').textContent = '';
+    $('showBtn').style.display = 'none'; $('rateBtns').style.display = 'none';
+    return;
+  }
+  $('cEn').textContent = cur.w; $('cIpa').textContent = cur.ipa;
+  $('cZh').textContent = cur.zh; $('cCol').textContent = cur.col;
+  $('card').classList.add('hide-ans');
+  $('showBtn').style.display = ''; $('rateBtns').style.display = 'none';
+  const s = S(cur.w);
+  $('curveText').textContent = s.seen ? `已学 ${s.seen} 次 · 连对 ${s.rep}` : '新词';
+}
+$('showBtn').addEventListener('click', () => {
+  $('card').classList.remove('hide-ans');
+  $('showBtn').style.display = 'none'; $('rateBtns').style.display = 'flex';
+});
+$('rateBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if (!b || !cur) return;
+  rate(cur.w, b.dataset.r);
+  loadCard(); drawList();
+});
+function rate(w, kind){
+  const s = S(w), now = Date.now();
+  if (!s.seen) { s.first = T; }
+  s.seen++; s.last = now;
+  if (kind === 'know') {
+    s.right++; s.rep = Math.min(s.rep + 1, STEPS_MS.length);
+    const ms = STEPS_MS[s.rep - 1] || 30*DAY;
+    s.due = now + ms;
+  } else if (kind === 'fuzzy') {
+    s.wrong++; s.rep = Math.max(1, s.rep - 1);
+    s.due = now + 30*60000;
+  } else {
+    s.wrong++; s.rep = 0;
+    s.due = now + 10*60000;
+  }
+  saveSt();
+  $('srsStats').innerHTML = `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · <b>${Object.values(st).filter(x=>x.mastered).length}</b> 已掌握`;
+}
+$('daily').addEventListener('change', () => {
+  cfg.daily = Math.max(0, parseInt($('daily').value || '20', 10)); saveCfg(); loadCard();
+});
+
+/* ---------- 轮播 ---------- */
+let carList = [], carIdx = 0, carTimer = null;
+function carPool(){ return DATA.filter(d => (tag==='全部'||d.tag===tag) && (!q || (d.w+d.zh+d.col).toLowerCase().includes(q))); }
+function loadCar(){
+  carList = carPool(); carIdx = 0; paintCar();
+}
+function paintCar(){
+  if (!carList.length) { $('carEn').textContent = '没有可轮播的条目'; return; }
+  const d = carList[carIdx % carList.length];
+  $('carEn').textContent = d.w; $('carIpa').textContent = d.ipa;
+  $('carZh').textContent = d.zh; $('carCol').textContent = d.col;
+  $('carBox').classList.toggle('hide-ans', $('carHide').checked);
+  $('carMeta').textContent = `${carIdx % carList.length + 1} / ${carList.length} · ${d.tag}`;
+}
+$('carPrev').addEventListener('click', () => { carIdx = (carIdx - 1 + carList.length) % carList.length; paintCar(); });
+$('carNext').addEventListener('click', () => { carIdx = (carIdx + 1) % carList.length; paintCar(); });
+$('carHide').addEventListener('change', paintCar);
+$('carPlay').addEventListener('click', () => {
+  const playing = !!carTimer;
+  if (playing) { clearInterval(carTimer); carTimer = null; $('carPlay').textContent = '▶ 自动轮播'; return; }
+  const ms = parseInt($('carSpeed').value, 10) * 1000;
+  carTimer = setInterval(() => { if (!carList.length) return; carIdx = (carIdx + 1) % carList.length; paintCar(); }, ms);
+  $('carPlay').textContent = '⏸ 暂停';
+});
+$('carSpeed').addEventListener('change', () => { if (carTimer) { const btn = $('carPlay'); btn.click(); btn.click(); } });
+$('carBox').addEventListener('click', () => { if ($('carHide').checked) { $('carBox').classList.toggle('hide-ans'); } else { $('carBox').classList.toggle('hide-ans'); } });
+
+/* ---------- 回到顶部 ---------- */
+mainEl.addEventListener('scroll', () => {
+  const show = mainEl.scrollTop > 260;
+  $('toTop').classList.toggle('show', show);
+});
+$('toTop').addEventListener('click', () => mainEl.scrollTo({top:0, behavior:'smooth'}));
+
+/* ---------- init ---------- */
+drawList(); loadCard(); loadCar();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
+
