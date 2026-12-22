@@ -33,11 +33,11 @@ header{background:var(--panel2);border-bottom:1px solid var(--line);flex:0 0 aut
 button.ui{font-size:12px;padding:4px 9px;border:1px solid var(--btnbd);background:var(--btn);color:var(--ink);border-radius:5px;cursor:pointer;font-family:inherit}
 button.ui:hover{filter:brightness(1.12)}
 button.ui.on{background:var(--hl);border-color:var(--kw);color:var(--ink)}
-.tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--line);background:var(--panel)}
-.tabs button{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--dim);padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto}
+.tabs button{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--dim);padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--kw);font-weight:700}
 main{flex:1;overflow-y:auto;position:relative}
-.sec{display:none;padding:12px 12px 60px;max-width:860px;margin:0 auto}
+.sec{display:none;padding:12px 12px 70px;max-width:860px;margin:0 auto}
 .sec.on{display:block}
 .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 input.search{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--btnbd);background:var(--panel);color:var(--ink);border-radius:5px;font-family:inherit;font-size:13px;outline:none}
@@ -47,7 +47,6 @@ input.search{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--btnb
 .progress{height:6px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:1;min-width:80px}
 .progress i{display:block;height:100%;background:var(--ac);width:0}
 .meta{font-size:12px;color:var(--dim)}
-/* source lines */
 .row{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.6}
 .row:hover{background:var(--panel)}
 .ln{color:var(--num);opacity:.75;min-width:30px;text-align:right;font-size:12px;user-select:none}
@@ -62,33 +61,36 @@ input.search{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--btnb
 .row .col{color:var(--cmt);font-size:12px;margin-top:1px}
 .row.done .w,.row.done .zh,.row.done .col{text-decoration:line-through;opacity:.45}
 .row.hide .zh,.row.hide .col{filter:blur(5px)}
-/* SRS card */
+.row .flag{color:var(--fn);font-size:14px;cursor:pointer;margin-top:1px}
 .srs-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .card{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:18px 16px;text-align:center;min-height:150px}
 .card .en{font-size:30px;font-weight:700;color:var(--kw)}
 .card .ipa{color:var(--dim);font-size:13px;margin-top:4px}
 .card .zh{color:var(--str);font-size:18px;margin-top:14px;min-height:24px}
 .card .col{color:var(--cmt);font-size:13px;margin-top:8px;min-height:20px}
+.card .big-speak{font-size:42px;cursor:pointer;user-select:none}
 .btns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.btns button{min-width:96px;padding:9px 12px;font-size:14px;border-radius:7px}
+.btns button{min-width:92px;padding:9px 12px;font-size:14px;border-radius:7px}
 .b-no{border-color:var(--bad)!important;color:var(--bad)!important}
 .b-fuzzy{border-color:var(--warn)!important;color:var(--warn)!important}
 .b-know{border-color:var(--ac)!important;color:var(--ac)!important}
-.hide-ans .zh,.hide-ans .col{filter:blur(6px)}
-/* carousel */
+.hide-ans .zh,.hide-ans .col,.hide-ans .en,.hide-ans .ipa{filter:blur(6px)}
 .car{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:24px 16px;text-align:center}
 .car .en{font-size:34px;font-weight:700;color:var(--kw)}
 .car .ipa{color:var(--dim);font-size:14px;margin-top:4px}
 .car .zh{color:var(--str);font-size:20px;margin-top:18px}
 .car .col{color:var(--cmt);font-size:14px;margin-top:10px}
 .car.hide-ans .zh,.car.hide-ans .col{filter:blur(7px)}
-/* misc */
 #toTop{position:fixed;right:16px;bottom:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--btnbd);background:var(--panel);color:var(--ink);font-size:17px;display:none;z-index:20;cursor:pointer}
 #toTop.show{display:block}
 .empty{color:var(--dim);padding:20px;text-align:center;font-size:13px}
 .stats{display:flex;gap:6px;font-size:12px;color:var(--dim);align-items:center;flex-wrap:wrap}
 .stats b{color:var(--ink)}
-hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+select.sel{font-family:inherit;font-size:12px;padding:2px 4px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px}
+input.num{width:54px;padding:3px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px;font-family:inherit}
+input.spell{width:100%;padding:11px 12px;font-size:18px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:7px;font-family:inherit;outline:none;text-align:center;margin-top:12px}
+.fb{text-align:center;font-size:14px;margin-top:10px;min-height:20px}
+.fb.ok{color:var(--ac)}.fb.bad{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -102,6 +104,8 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   <div class="tabs" id="tabs">
     <button data-v="list" class="on">清单</button>
     <button data-v="srs">背词</button>
+    <button data-v="listen">听音</button>
+    <button data-v="spell">拼写</button>
     <button data-v="car">轮播</button>
   </div>
 </header>
@@ -124,9 +128,10 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
     <div class="srs-top">
       <span class="stats" id="srsStats"></span>
       <span style="flex:1"></span>
-      <label class="meta">每日新词
-        <input id="daily" type="number" min="0" max="200" style="width:56px;padding:3px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px;font-family:inherit">
+      <label class="meta">连对
+        <select class="sel" id="streakN"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select> 次
       </label>
+      <label class="meta">每日新词 <input id="daily" class="num" type="number" min="0" max="300"></label>
     </div>
     <div class="card hide-ans" id="card">
       <div class="en" id="cEn">—</div>
@@ -141,10 +146,62 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       <button class="ui b-no" data-r="no">不认识</button>
       <button class="ui b-fuzzy" data-r="fuzzy">模糊</button>
       <button class="ui b-know" data-r="know">认识</button>
+      <button class="ui" id="flagBtn">☆ 再看</button>
+    </div>
+    <div class="btns" id="doneBtns" style="display:none">
+      <button class="ui" id="moreNew">＋20 个新词</button>
+      <button class="ui" id="earlyReview">提前复习下一批</button>
     </div>
     <p class="meta" style="text-align:center;margin-top:12px">
-      记忆曲线：<span id="curveText"></span><br>点“不认识”10 分钟后重现；模糊 30 分钟；认识按 20分钟→2小时→1天→2天→4天→7天→15天… 递增
+      <span id="curveText"></span><br>
+      不熟 → 立刻插回本轮，直到<b>连对 N 次</b>才算过（旧词 1 次即可）；通过后按 1天→2天→4天→7天→15天→30天 复习
     </p>
+  </section>
+  <!-- 听音 -->
+  <section class="sec" id="sec-listen">
+    <div class="srs-top">
+      <span class="stats" id="listenStats"></span>
+      <span style="flex:1"></span>
+      <label class="meta"><input type="checkbox" id="listenAuto" checked> 自动发音</label>
+    </div>
+    <div class="card" id="lCard">
+      <div class="en big-speak" id="lSpeak" title="点击再听一遍">🔊</div>
+      <div class="ipa" id="lIpa"></div>
+      <div class="zh" id="lZh"></div>
+      <div class="col" id="lCol"></div>
+    </div>
+    <div class="btns">
+      <button class="ui" id="lShow">看答案</button>
+      <button class="ui" id="lAgain">🔊 再听</button>
+    </div>
+    <div class="btns" id="lRate" style="display:none">
+      <button class="ui b-no" data-r="no">不认识</button>
+      <button class="ui b-fuzzy" data-r="fuzzy">模糊</button>
+      <button class="ui b-know" data-r="know">认识</button>
+    </div>
+    <p class="meta" style="text-align:center;margin-top:12px">听发音，先想意思；看答案后按真实感受打分——和“背词”共用同一个记忆进度。</p>
+  </section>
+  <!-- 拼写 -->
+  <section class="sec" id="sec-spell">
+    <div class="toolbar">
+      <span class="meta" id="spellMeta"></span>
+      <span style="flex:1"></span>
+      <button class="ui" id="spellHint">提示首字母</button>
+      <button class="ui" id="spellSkip">跳过</button>
+    </div>
+    <div class="card" id="spellCard" style="text-align:left">
+      <div class="meta">根据中文拼出英文：</div>
+      <div class="zh" id="spZh" style="font-size:20px;margin-top:8px;text-align:left"></div>
+      <div class="col" id="spCol" style="text-align:left"></div>
+    </div>
+    <input class="spell" id="spInput" placeholder="输入英文，回车提交" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="fb" id="spFb"></div>
+    <div class="btns">
+      <button class="ui" id="spCheck">检查</button>
+      <button class="ui" id="spNext">下一个</button>
+    </div>
+    <p class="meta" style="text-align:center;margin-top:12px">拼写单独练，不影响“背词”记忆曲线；错词会记录在下面。</p>
+    <div id="spWrong" class="meta" style="margin-top:10px"></div>
   </section>
   <!-- 轮播 -->
   <section class="sec" id="sec-car">
@@ -153,7 +210,7 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       <button class="ui" id="carPlay">▶ 自动轮播</button>
       <button class="ui" id="carNext">下一张 →</button>
       <label class="meta">间隔
-        <select id="carSpeed" style="background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px;padding:2px;font-family:inherit">
+        <select id="carSpeed" class="sel">
           <option value="4">4 秒</option><option value="6" selected>6 秒</option><option value="10">10 秒</option>
         </select>
       </label>
@@ -407,35 +464,86 @@ X is what's meant to be|—|X是命中注定|Destiny is what's meant to be.|句�
 may well + do|—|完全有理由……|Retailers may well expect to rake in profits.|句式
 so do / so does|—|……也是如此（倒装）|Challenges abound, so do opportunities.|句式
 A is the envy of B|—|A是B羡慕的对象|Their success was the envy of the industry.|句式
-`;
+
+department store|/dɪˈpɑːtmənt stɔː(r)/|百货商店|store 分成许多 departments（按商品分类的柜台）；不是“部门商店”|来源
+bull run|/bʊl rʌn/|牛市行情|bull 用角向上顶→上涨；run=连续一段走势；bear=向下拍→熊市|来源
+kinship|/ˈkɪnʃɪp/|亲属关系|kin（亲属）+ -ship；不是 kind（种类）|来源
+on behalf of|/ɒn bɪˈhɑːf əv/|代表；为了……|behalf ← be + half（一边），站在某人一边；behave 是另一个词|来源
+recipient / reception|—|接收者 / 接待|recipient 的 -ient 表“人”；reception 的 -ception 表“事”|来源
+be it A; B; or C|—|不论是A、B还是C|whether it be 的倒装；be 是虚拟式系动词，不是被动|来源
+the very act of|—|正是“……”这个行为|very 作形容词 = 正是那一个（the very man）|来源
+in effect|—|实际上|effect 这里是“结果、实际”，不是“影响”|来源
+at any given point|—|在任何特定时刻|given = 特定的（at a given time）|来源
+odds|/ɒdz/|几率；不和|来自赌场的“赔率”；at odds with = 意见不一致|来源
+innocent|/ˈɪnəsnt/|无罪的；天真的|in（不）+ noc（伤害）→ 不害人|来源
+affirm|/əˈfɜːm/|断言；确认|af（向）+ firm（坚固）→ 把话说硬|来源
+deteriorate|/dɪˈtɪəriəreɪt/|恶化|拉丁 deterior = 更坏的|来源
+magnify|/ˈmæɡnɪfaɪ/|放大；夸大|magn（大）+ ify（使）|来源
+unprecedented|/ʌnˈpresɪdentɪd/|空前的|precedent 先例 + un- = 没有先例|来源
+vocation / vacation|—|职业 / 假期|只差一个字母：vocation 职业；vacation 假期|易混
+avocation|/ˌævəˈkeɪʃn/|业余爱好|a-（非）+ vocation（职业）→ 非职业 → 爱好；别和 vocation 混|易混
+affect / effect|—|影响(v.) / 效果(n.)|affect 动词；effect 名词；in effect = 实际上|易混
+adapt / adopt|—|适应 / 采用、收养|adapt to；adopt a plan|易混
+principal / principle|—|主要的、校长 / 原则|principal=校长/主要；principle=原则|易混
+stationary / stationery|—|静止的 / 文具|stationery 带 e = 纸笔（envelope 也带 e）|易混
+complement / compliment|—|补充 / 恭维|complement 补足；compliment 称赞|易混
+sensible / sensitive|—|明智的 / 敏感的|sensible 合理；sensitive to|易混
+economic / economical|—|经济的 / 节约的|economic growth；an economical car|易混
+respectful / respective|—|恭敬的 / 各自的|respective 各自|易混
+considerable / considerate|—|相当大的 / 体贴的|considerate of|易混
+industrial / industrious|—|工业的 / 勤奋的|industrious = hard-working|易混
+desert / dessert|—|沙漠；抛弃 / 甜点|dessert 双 s|易混
+lose / loose|—|失去 / 松的|loose 双 o|易混
+then / than|—|然后 / 比|than 比较|易混
+through / thorough|—|穿过 / 彻底的|thorough 彻底的|易混
+cite / site / sight|—|引用 / 地点 / 视力、景象|cite 引用；site 地点|易混
+access / excess|—|进入 / 过量|access 接近；excess 过量|易混
+accept / except|—|接受 / 除……之外|except = but|易混
+personal / personnel|—|个人的 / 人员|personnel 全体员工|易混
+ensure / insure / assure|—|确保 / 给…保险 / 向…保证|ensure=make sure；insure=买保险|易混
+apply A to B|—|把 A 用于 B|被动：A is applied by X to Y（注意 by 插在 applied 和 to 之间）|句式
+the greatest enemy of knowledge|—|知识最大的敌人|The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge.（Boorstin）|句式
+augment|/ɔːɡˈment/|v. 扩大；增强|augment human capability; AI should augment, not replace, human judgement|词根
+augment, not replace|—|是增强，不是替代|AI is meant to augment human judgement, not replace it.|句式
+complement rather than replace|—|补充而非替代|AI should complement human judgement rather than replace it.|句式
+gaze|/ɡeɪz/|v./n. 凝视；注视|gaze at|词根
+glare|/ɡleə(r)/|v./n. 怒视；(n.) 刺眼的光|glare at; glaring error|词根
+glance|/ɡlɑːns/|v./n. 瞥一眼|glance at; at a glance|词根`;
 const DATA = RAW.trim().split('\n').map(l => l.split('|')).map(r => ({w:r[0], ipa:r[1], zh:r[2], col:r[3]||'', tag:r[4]||'词汇'}));
 
 /* ---------- 状态 ---------- */
 const SKEY='vocab_state_v2', CKEY='vocab_cfg_v2';
 let st = {}; try { st = JSON.parse(localStorage.getItem(SKEY)||'{}'); } catch { st = {}; }
-let cfg = { daily:20, theme:'dark', hidden:true };
+let cfg = { daily:40, streakN:2, theme:'dark', hidden:true };
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(CKEY)||'{}')); } catch {}
 const saveSt = () => localStorage.setItem(SKEY, JSON.stringify(st));
 const saveCfg = () => localStorage.setItem(CKEY, JSON.stringify(cfg));
 function S(w){
-  if (!st[w]) st[w] = { rep:0, due:0, seen:0, right:0, wrong:0, mastered:false, first:'', last:0 };
-  return st[w];
+  if (!st[w]) st[w] = { rep:0, due:0, seen:0, right:0, wrong:0, mastered:false, first:'', last:0, streak:0, flag:false };
+  const s = st[w];
+  if (s.streak === undefined) s.streak = 0;
+  if (s.flag === undefined) s.flag = false;
+  return s;
 }
 const DAY = 86400000;
 function today(){ const d = new Date(); const p = n => String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
 const T = today();
-const STEPS_MS = [20/1440*DAY, 2/24*DAY, 1*DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY, 30*DAY, 60*DAY, 120*DAY];
+const STEPS_MS = [1*DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY, 30*DAY, 60*DAY, 120*DAY];
 
 /* ---------- 视图 ---------- */
-let view = 'list', q = '', tag = '全部', chips = ['全部','词根','熟词','易混','搭配','写作','句式','口语'];
+let view = 'list', q = '', tag = '全部', chips = ['全部','来源','词根','熟词','易混','搭配','写作','句式','口语'];
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
 
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
   view = b.dataset.v;
-  ['list','srs','car'].forEach(v => { const s = $('sec-'+v); if (s) s.classList.toggle('on', v === view); });
-  if (view === 'srs') loadCard(); if (view === 'car') loadCar();
+  ['list','srs','listen','spell','car'].forEach(v => { const s = $('sec-'+v); if (s) s.classList.toggle('on', v === view); });
+  if (view === 'srs') loadCard();
+  if (view === 'listen') loadListen();
+  if (view === 'spell') newSpell();
+  if (view === 'car') loadCar();
+  mainEl.scrollTo({top:0});
 }));
 
 /* ---------- 主题 ---------- */
@@ -448,7 +556,7 @@ applyTheme(cfg.theme);
 $('themeBtn').addEventListener('click', () => applyTheme(cfg.theme === 'dark' ? 'light' : 'dark'));
 
 /* ---------- 清单 ---------- */
-$('chips') && (function(){
+(function(){
   const el = $('chips');
   el.innerHTML = chips.map(c => `<span class="chip${c===tag?' on':''}" data-t="${c}">${c}</span>`).join('');
   el.addEventListener('click', e => {
@@ -460,12 +568,11 @@ $('chips') && (function(){
 })();
 $('q').addEventListener('input', () => { q = $('q').value.trim().toLowerCase(); drawList(); });
 
-function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function drawList(){
   const items = DATA.filter(d => (tag === '全部' || d.tag === tag) &&
     (!q || (d.w + d.zh + d.col).toLowerCase().includes(q)));
-  const mastered = items.filter(d => S(d.w).mastered).length;
   const totalM = Object.values(st).filter(s => s.mastered).length;
   $('masterBar').style.width = (DATA.length ? totalM / DATA.length * 100 : 0) + '%';
   $('listMeta').textContent = `${items.length}/${DATA.length} 条 · 已掌握 ${totalM}`;
@@ -477,6 +584,7 @@ function drawList(){
     return `<div class="row${s.mastered?' done':''}${cfg.hidden?' hide':''}" data-w="${esc(d.w)}">
       <span class="ln">${String(n).padStart(3,'0')}</span>
       <input type="checkbox" class="cb" ${s.mastered?'checked':''}>
+      <span class="flag" title="加星：本轮多刷一次">${s.flag?'★':'☆'}</span>
       <div class="body">
         <div class="l1"><span class="w">${esc(d.w)}</span><span class="ipa">${esc(d.ipa)}</span><span class="tag">${esc(d.tag)}</span></div>
         <div class="zh">${esc(d.zh)}</div>
@@ -486,13 +594,10 @@ function drawList(){
   }).join('') || '<div class="empty">没有匹配的词条</div>';
 }
 $('list').addEventListener('click', e => {
-  const cb = e.target.closest('.cb');
-  const row = e.target.closest('.row');
-  if (!row) return;
+  const row = e.target.closest('.row'); if (!row) return;
   const w = row.dataset.w;
-  if (cb) { S(w).mastered = cb.checked; saveSt(); drawList(); return; }
-  if (e.target.closest('.cb')) return;
-  // 点击行：切换该行释义（列表级隐藏时）
+  if (e.target.closest('.cb')) { S(w).mastered = e.target.checked; saveSt(); drawList(); return; }
+  if (e.target.closest('.flag')) { const s = S(w); s.flag = !s.flag; saveSt(); drawList(); if (s.flag) enqueue(w, 2); return; }
   row.classList.toggle('hide');
 });
 $('hideBtn').addEventListener('click', () => {
@@ -504,66 +609,181 @@ $('hideBtn').addEventListener('click', () => {
 $('hideBtn').textContent = cfg.hidden ? '显示释义' : '隐藏释义';
 $('hideBtn').classList.toggle('on', !cfg.hidden);
 
-/* ---------- 背词 ---------- */
-let cur = null;
+/* ---------- 背诵共用状态 ---------- */
+let queue = [];
+function enqueue(w, after){
+  if (queue.includes(w)) return;
+  const pos = Math.min(after, queue.length);
+  queue.splice(pos, 0, w);
+}
 function dueCount(){ const now = Date.now(); return DATA.filter(d => { const s = st[d.w]; return s && s.seen && s.due <= now && !s.mastered; }).length; }
 function newTodayCount(){ return Object.values(st).filter(s => s.first === T).length; }
 function pickNext(){
+  if (queue.length) {
+    const w = queue.shift();
+    return DATA.find(d => d.w === w);
+  }
   const now = Date.now();
   const due = DATA.filter(d => { const s = st[d.w]; return s && s.seen && s.due <= now && !s.mastered; });
   if (due.length) { due.sort((a,b) => S(a.w).due - S(b.w).due); return due[0]; }
-  if (newTodayCount() < cfg.daily) {
+  if (cfg.daily === 0 || newTodayCount() < cfg.daily) {
     const fresh = DATA.filter(d => !st[d.w] || !st[d.w].seen);
     if (fresh.length) return fresh[0];
   }
   return null;
 }
+function statsHtml(){
+  return `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · 队列 <b>${queue.length}</b> · <b>${Object.values(st).filter(s=>s.mastered).length}</b> 已掌握`;
+}
+function rateWord(w, kind){
+  const s = S(w), now = Date.now();
+  const isNew = !s.seen;
+  if (isNew) s.first = T;
+  s.seen++; s.last = now;
+  const need = s.rep === 0 ? cfg.streakN : 1;
+  if (kind === 'know') {
+    s.right++; s.streak++;
+    if (s.streak >= need) {
+      s.streak = 0;
+      s.rep = Math.min(s.rep + 1, STEPS_MS.length);
+      s.due = now + (STEPS_MS[s.rep - 1] || 30*DAY);
+    } else {
+      enqueue(w, 3);
+    }
+  } else {
+    s.wrong++; s.streak = 0;
+    s.rep = Math.max(0, s.rep - 1);
+    s.due = now + (kind === 'fuzzy' ? 30 : 10) * 60000;
+    enqueue(w, kind === 'fuzzy' ? 4 : 2);
+  }
+  saveSt();
+}
+
+/* ---------- 背词 ---------- */
+let cur = null;
 function loadCard(){
-  $('daily').value = cfg.daily;
-  $('srsStats').innerHTML = `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · <b>${Object.values(st).filter(s=>s.mastered).length}</b> 已掌握`;
+  $('daily').value = cfg.daily; $('streakN').value = String(cfg.streakN);
+  $('srsStats').innerHTML = statsHtml();
   cur = pickNext();
   if (!cur) {
     $('cEn').textContent = '✓ 今天完成';
     $('cIpa').textContent = ''; $('cZh').textContent = ''; $('cCol').textContent = '';
+    $('card').classList.remove('hide-ans');
     $('showBtn').style.display = 'none'; $('rateBtns').style.display = 'none';
+    $('doneBtns').style.display = 'flex';
     return;
   }
+  $('doneBtns').style.display = 'none';
   $('cEn').textContent = cur.w; $('cIpa').textContent = cur.ipa;
   $('cZh').textContent = cur.zh; $('cCol').textContent = cur.col;
   $('card').classList.add('hide-ans');
   $('showBtn').style.display = ''; $('rateBtns').style.display = 'none';
   const s = S(cur.w);
-  $('curveText').textContent = s.seen ? `已学 ${s.seen} 次 · 连对 ${s.rep}` : '新词';
+  $('curveText').textContent = s.seen ? `已学 ${s.seen} 次 · 连对 ${s.streak}/${s.rep===0?cfg.streakN:1}` : '新词';
 }
 $('showBtn').addEventListener('click', () => {
   $('card').classList.remove('hide-ans');
   $('showBtn').style.display = 'none'; $('rateBtns').style.display = 'flex';
 });
 $('rateBtns').addEventListener('click', e => {
-  const b = e.target.closest('button[data-r]'); if (!b || !cur) return;
-  rate(cur.w, b.dataset.r);
-  loadCard(); drawList();
+  const b = e.target.closest('button[data-r]');
+  if (b && cur) { rateWord(cur.w, b.dataset.r); loadCard(); drawList(); loadListenSafe(); return; }
+  const f = e.target.closest('#flagBtn');
+  if (f && cur) { const s = S(cur.w); s.flag = !s.flag; saveSt(); if (s.flag) { enqueue(cur.w, 2); } f.classList.toggle('on', s.flag); }
 });
-function rate(w, kind){
-  const s = S(w), now = Date.now();
-  if (!s.seen) { s.first = T; }
-  s.seen++; s.last = now;
-  if (kind === 'know') {
-    s.right++; s.rep = Math.min(s.rep + 1, STEPS_MS.length);
-    const ms = STEPS_MS[s.rep - 1] || 30*DAY;
-    s.due = now + ms;
-  } else if (kind === 'fuzzy') {
-    s.wrong++; s.rep = Math.max(1, s.rep - 1);
-    s.due = now + 30*60000;
-  } else {
-    s.wrong++; s.rep = 0;
-    s.due = now + 10*60000;
-  }
-  saveSt();
-  $('srsStats').innerHTML = `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · <b>${Object.values(st).filter(x=>x.mastered).length}</b> 已掌握`;
-}
 $('daily').addEventListener('change', () => {
-  cfg.daily = Math.max(0, parseInt($('daily').value || '20', 10)); saveCfg(); loadCard();
+  cfg.daily = Math.max(0, parseInt($('daily').value || '0', 10)); saveCfg(); loadCard();
+});
+$('streakN').addEventListener('change', () => { cfg.streakN = parseInt($('streakN').value, 10); saveCfg(); loadCard(); });
+$('moreNew').addEventListener('click', () => { cfg.daily += 20; saveCfg(); $('daily').value = cfg.daily; loadCard(); });
+$('earlyReview').addEventListener('click', () => {
+  const now = Date.now();
+  DATA.filter(d => { const s = st[d.w]; return s && s.seen && !s.mastered && s.due > now; })
+      .sort((a,b) => S(a.w).due - S(b.w).due).slice(0, 20)
+      .forEach(d => { S(d.w).due = now; });
+  saveSt(); loadCard();
+});
+
+/* ---------- 听音 ---------- */
+let lcur = null;
+function speakWord(w){
+  if (!('speechSynthesis' in window)) return;
+  const text = String(w).split('/')[0].replace(/[（(].*?[）)]/g, '').trim();
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.92;
+    speechSynthesis.speak(u);
+  } catch {}
+}
+function loadListen(){
+  $('listenStats').innerHTML = statsHtml();
+  lcur = pickNext();
+  if (!lcur) {
+    $('lSpeak').textContent = '✓';
+    $('lIpa').textContent = ''; $('lZh').textContent = ''; $('lCol').textContent = '';
+    $('lShow').style.display = 'none'; $('lRate').style.display = 'none';
+    return;
+  }
+  $('lSpeak').textContent = '🔊';
+  $('lIpa').textContent = '点击喇叭再听';
+  $('lZh').textContent = ''; $('lCol').textContent = '';
+  $('lShow').style.display = ''; $('lRate').style.display = 'none';
+  if ($('listenAuto').checked) speakWord(lcur.w);
+}
+function loadListenSafe(){ if (view === 'listen') loadListen(); }
+$('lSpeak').addEventListener('click', () => { if (lcur) speakWord(lcur.w); });
+$('lAgain').addEventListener('click', () => { if (lcur) speakWord(lcur.w); });
+$('lShow').addEventListener('click', () => {
+  if (!lcur) return;
+  $('lSpeak').textContent = lcur.w;
+  $('lIpa').textContent = lcur.ipa;
+  $('lZh').textContent = lcur.zh;
+  $('lCol').textContent = lcur.col;
+  $('lShow').style.display = 'none'; $('lRate').style.display = 'flex';
+});
+$('lRate').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if (!b || !lcur) return;
+  rateWord(lcur.w, b.dataset.r); loadListen(); drawList();
+});
+
+/* ---------- 拼写 ---------- */
+let sp = null, spPool = [], spWrong = [];
+function newSpell(){
+  spPool = DATA.filter(d => !S(d.w).mastered);
+  if (!spPool.length) spPool = DATA.slice();
+  sp = spPool[Math.floor(Math.random() * spPool.length)];
+  $('spZh').textContent = sp.zh;
+  $('spCol').textContent = sp.col ? '线索：' + sp.col : '';
+  $('spFb').textContent = ''; $('spFb').className = 'fb';
+  $('spInput').value = ''; $('spInput').focus();
+  $('spellMeta').textContent = `共 ${spPool.length} 个候选 · 随机抽`;
+  updateSpWrong();
+}
+function normSpell(s){ return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').trim(); }
+function checkSpell(){
+  if (!sp) return;
+  const t = normSpell(sp.w.split('/')[0]);
+  const got = normSpell($('spInput').value);
+  if (!got) return;
+  if (got === t) { $('spFb').textContent = '✓ 正确'; $('spFb').className = 'fb ok'; }
+  else {
+    $('spFb').textContent = `✗ 正确拼写：${t}`; $('spFb').className = 'fb bad';
+    if (!spWrong.includes(t)) { spWrong.unshift(t); if (spWrong.length > 30) spWrong.pop(); }
+    updateSpWrong();
+  }
+}
+function updateSpWrong(){
+  $('spWrong').textContent = spWrong.length ? '最近拼错：' + spWrong.join(' · ') : '';
+}
+$('spCheck').addEventListener('click', checkSpell);
+$('spNext').addEventListener('click', newSpell);
+$('spSkip').addEventListener('click', newSpell);
+$('spInput').addEventListener('keydown', e => { if (e.key === 'Enter') { if ($('spFb').textContent.startsWith('✓')) newSpell(); else checkSpell(); } });
+$('spellHint').addEventListener('click', () => {
+  if (!sp) return;
+  const t = sp.w.split('/')[0];
+  $('spFb').textContent = `首字母：${t.slice(0,1)}${'·'.repeat(Math.max(0, t.length - 1))}`; $('spFb').className = 'fb';
 });
 
 /* ---------- 轮播 ---------- */
@@ -591,12 +811,11 @@ $('carPlay').addEventListener('click', () => {
   $('carPlay').textContent = '⏸ 暂停';
 });
 $('carSpeed').addEventListener('change', () => { if (carTimer) { const btn = $('carPlay'); btn.click(); btn.click(); } });
-$('carBox').addEventListener('click', () => { if ($('carHide').checked) { $('carBox').classList.toggle('hide-ans'); } else { $('carBox').classList.toggle('hide-ans'); } });
+$('carBox').addEventListener('click', () => $('carBox').classList.toggle('hide-ans'));
 
 /* ---------- 回到顶部 ---------- */
 mainEl.addEventListener('scroll', () => {
-  const show = mainEl.scrollTop > 260;
-  $('toTop').classList.toggle('show', show);
+  $('toTop').classList.toggle('show', mainEl.scrollTop > 260);
 });
 $('toTop').addEventListener('click', () => mainEl.scrollTo({top:0, behavior:'smooth'}));
 
@@ -606,4 +825,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 </script>
 </body>
 </html>
+
+
+
 
