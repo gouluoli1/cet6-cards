@@ -1,4 +1,4 @@
-﻿const CACHE = 'vocab-archive-v11';
+﻿const CACHE = 'vocab-archive-v12';
 const ASSETS = [
   './vocab.html',
   './manifest.webmanifest',

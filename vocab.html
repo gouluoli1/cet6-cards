@@ -595,7 +595,6 @@ function drawList(){
     return `<div class="row${s.mastered?' done':''}${cfg.hidden?' hide':''}" data-w="${esc(d.w)}">
       <span class="ln">${String(n).padStart(3,'0')}</span>
       <input type="checkbox" class="cb" ${s.mastered?'checked':''}>
-      <span class="flag" title="加星：本轮多刷一次">${s.flag?'★':'☆'}</span>
       <div class="body">
         <div class="l1"><span class="w">${esc(d.w)}</span><span class="ipa">${esc(d.ipa)}</span><span class="tag">${esc(d.tag)}</span></div>
         <div class="zh">${esc(d.zh)}</div>
@@ -621,30 +620,38 @@ $('hideBtn').textContent = cfg.hidden ? '显示释义' : '隐藏释义';
 $('hideBtn').classList.toggle('on', !cfg.hidden);
 
 /* ---------- 背诵共用状态 ---------- */
-let queue = [];
+let again = [];
 function enqueue(w, after){
-  if (queue.includes(w)) return;
-  const pos = Math.min(after, queue.length);
-  queue.splice(pos, 0, w);
+  const hit = again.find(x => x.w === w);
+  if (hit) { hit.wait = Math.max(hit.wait, after); return; }
+  again.push({ w, wait: after });
 }
 function dueCount(){ const now = Date.now(); return DATA.filter(d => { const s = st[d.w]; return s && s.seen && s.due <= now && !s.mastered; }).length; }
 function newTodayCount(){ return Object.values(st).filter(s => s.first === T).length; }
 function pickNext(){
-  if (queue.length) {
-    const w = queue.shift();
-    return DATA.find(d => d.w === w);
+  for (let i = 0; i < again.length; i++) {
+    if (again[i].wait <= 0) {
+      const w = again[i].w; again.splice(i, 1);
+      return DATA.find(d => d.w === w);
+    }
   }
   const now = Date.now();
   const due = DATA.filter(d => { const s = st[d.w]; return s && s.seen && s.due <= now && !s.mastered; });
-  if (due.length) { due.sort((a,b) => S(a.w).due - S(b.w).due); return due[0]; }
-  if (cfg.daily === 0 || newTodayCount() < cfg.daily) {
+  let card = null;
+  if (due.length) { due.sort((a,b) => S(a.w).due - S(b.w).due); card = due[0]; }
+  else if (cfg.daily === 0 || newTodayCount() < cfg.daily) {
     const fresh = DATA.filter(d => !st[d.w] || !st[d.w].seen);
-    if (fresh.length) return fresh[0];
+    if (fresh.length) card = fresh[0];
   }
+  if (card) { again.forEach(x => { x.wait--; }); return card; }
+  if (cfg.daily === 0 || newTodayCount() < cfg.daily) {
+    /* 只剩待复现的词时，放一个出来 */
+  }
+  if (again.length) { again.sort((a,b) => a.wait - b.wait); const x = again.shift(); return DATA.find(d => d.w === x.w); }
   return null;
 }
 function statsHtml(){
-  return `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · 队列 <b>${queue.length}</b> · <b>${Object.values(st).filter(s=>s.mastered).length}</b> 已掌握`;
+  return `<b>${dueCount()}</b> 待复习 · <b>${newTodayCount()}</b>/${cfg.daily} 今日新词 · 待复现 <b>${again.length}</b> · <b>${Object.values(st).filter(s=>s.mastered).length}</b> 已掌握`;
 }
 function rateWord(w, kind){
   const s = S(w), now = Date.now();
@@ -660,6 +667,7 @@ function rateWord(w, kind){
       s.due = now + (STEPS_MS[s.rep - 1] || 30*DAY);
     } else {
       enqueue(w, 3);
+      s.due = now + 5*60000;
     }
   } else {
     s.wrong++; s.streak = 0;
@@ -855,6 +863,5 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 </script>
 </body>
 </html>
-
 
 
