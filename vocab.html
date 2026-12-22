@@ -74,7 +74,7 @@ input.search{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--btnb
 .b-no{border-color:var(--bad)!important;color:var(--bad)!important}
 .b-fuzzy{border-color:var(--warn)!important;color:var(--warn)!important}
 .b-know{border-color:var(--ac)!important;color:var(--ac)!important}
-.hide-ans .zh,.hide-ans .col,.hide-ans .en,.hide-ans .ipa{filter:blur(6px)}
+.card.hide-ans .zh,.card.hide-ans .col{filter:blur(6px)}
 .car{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:24px 16px;text-align:center}
 .car .en{font-size:34px;font-weight:700;color:var(--kw)}
 .car .ipa{color:var(--dim);font-size:14px;margin-top:4px}
@@ -89,6 +89,13 @@ input.search{flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--btnb
 select.sel{font-family:inherit;font-size:12px;padding:2px 4px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px}
 input.num{width:54px;padding:3px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:4px;font-family:inherit}
 input.spell{width:100%;padding:11px 12px;font-size:18px;background:var(--panel);color:var(--ink);border:1px solid var(--btnbd);border-radius:7px;font-family:inherit;outline:none;text-align:center;margin-top:12px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--btnbd);background:var(--btn);color:var(--ink);border-radius:8px;cursor:pointer}
+.iconbtn:hover{filter:brightness(1.12)}
+.iconbtn svg{width:17px;height:17px;display:block}
+.big-speak{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:1px solid var(--btnbd);background:var(--panel);color:var(--kw);cursor:pointer;margin:6px auto}
+.big-speak svg{width:30px;height:30px;display:block}
+.spk-inline{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:none;background:transparent;color:var(--dim);cursor:pointer;vertical-align:middle;padding:0;margin-left:6px}
+.spk-inline svg{width:17px;height:17px;display:block}
 .fb{text-align:center;font-size:14px;margin-top:10px;min-height:20px}
 .fb.ok{color:var(--ac)}.fb.bad{color:var(--bad)}
 </style>
@@ -99,7 +106,7 @@ input.spell{width:100%;padding:11px 12px;font-size:18px;background:var(--panel);
     <span class="dots"><i></i><i></i><i></i></span>
     <span class="file">vocab.cpp</span>
     <span class="sp"></span>
-    <button id="themeBtn" class="ui">☾</button>
+    <button id="themeBtn" class="iconbtn" title="切换深色/浅色"></button>
   </div>
   <div class="tabs" id="tabs">
     <button data-v="list" class="on">清单</button>
@@ -134,7 +141,7 @@ input.spell{width:100%;padding:11px 12px;font-size:18px;background:var(--panel);
       <label class="meta">每日新词 <input id="daily" class="num" type="number" min="0" max="300"></label>
     </div>
     <div class="card hide-ans" id="card">
-      <div class="en" id="cEn">—</div>
+      <div class="en"><span id="cEn">—</span><button class="spk-inline" id="cSpeak" title="发音" aria-label="发音"></button></div>
       <div class="ipa" id="cIpa"></div>
       <div class="zh" id="cZh"></div>
       <div class="col" id="cCol"></div>
@@ -165,14 +172,15 @@ input.spell{width:100%;padding:11px 12px;font-size:18px;background:var(--panel);
       <label class="meta"><input type="checkbox" id="listenAuto" checked> 自动发音</label>
     </div>
     <div class="card" id="lCard">
-      <div class="en big-speak" id="lSpeak" title="点击再听一遍">🔊</div>
+      <div class="en" id="lEn" style="display:none"></div>
+      <button class="big-speak" id="lSpeak" title="点击听发音" aria-label="播放发音"></button>
       <div class="ipa" id="lIpa"></div>
       <div class="zh" id="lZh"></div>
       <div class="col" id="lCol"></div>
     </div>
     <div class="btns">
       <button class="ui" id="lShow">看答案</button>
-      <button class="ui" id="lAgain">🔊 再听</button>
+      <button class="ui" id="lAgain">再听</button>
     </div>
     <div class="btns" id="lRate" style="display:none">
       <button class="ui b-no" data-r="no">不认识</button>
@@ -534,6 +542,9 @@ const STEPS_MS = [1*DAY, 2*DAY, 4*DAY, 7*DAY, 15*DAY, 30*DAY, 60*DAY, 120*DAY];
 let view = 'list', q = '', tag = '全部', chips = ['全部','来源','词根','熟词','易混','搭配','写作','句式','口语'];
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
+const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+const ICON_SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
@@ -549,7 +560,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click
 /* ---------- 主题 ---------- */
 function applyTheme(t){
   document.body.classList.toggle('light', t === 'light');
-  $('themeBtn').textContent = t === 'light' ? '☀' : '☾';
+  $('themeBtn').innerHTML = t === 'light' ? ICON_SUN : ICON_MOON;
   cfg.theme = t; saveCfg();
 }
 applyTheme(cfg.theme);
@@ -664,6 +675,7 @@ let cur = null;
 function loadCard(){
   $('daily').value = cfg.daily; $('streakN').value = String(cfg.streakN);
   $('srsStats').innerHTML = statsHtml();
+  $('cSpeak').innerHTML = ICON_SPEAKER;
   cur = pickNext();
   if (!cur) {
     $('cEn').textContent = '✓ 今天完成';
@@ -685,6 +697,7 @@ $('showBtn').addEventListener('click', () => {
   $('card').classList.remove('hide-ans');
   $('showBtn').style.display = 'none'; $('rateBtns').style.display = 'flex';
 });
+$('cSpeak').addEventListener('click', () => { if (cur) speakWord(cur.w); });
 $('rateBtns').addEventListener('click', e => {
   const b = e.target.closest('button[data-r]');
   if (b && cur) { rateWord(cur.w, b.dataset.r); loadCard(); drawList(); loadListenSafe(); return; }
@@ -707,9 +720,16 @@ $('earlyReview').addEventListener('click', () => {
 /* ---------- 听音 ---------- */
 let lcur = null;
 function speakWord(w){
-  if (!('speechSynthesis' in window)) return;
   const text = String(w).split('/')[0].replace(/[（(].*?[）)]/g, '').trim();
+  if (!text) return;
   try {
+    const a = new Audio('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(text) + '&type=2');
+    a.play().catch(() => ttsSpeak(text));
+  } catch { ttsSpeak(text); }
+}
+function ttsSpeak(text){
+  try {
+    if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US'; u.rate = 0.92;
@@ -720,12 +740,15 @@ function loadListen(){
   $('listenStats').innerHTML = statsHtml();
   lcur = pickNext();
   if (!lcur) {
-    $('lSpeak').textContent = '✓';
+    $('lSpeak').style.display = 'none';
+    $('lEn').style.display = ''; $('lEn').textContent = '✓ 今天完成';
     $('lIpa').textContent = ''; $('lZh').textContent = ''; $('lCol').textContent = '';
     $('lShow').style.display = 'none'; $('lRate').style.display = 'none';
     return;
   }
-  $('lSpeak').textContent = '🔊';
+  $('lSpeak').style.display = 'inline-flex';
+  $('lSpeak').innerHTML = ICON_SPEAKER;
+  $('lEn').style.display = 'none';
   $('lIpa').textContent = '点击喇叭再听';
   $('lZh').textContent = ''; $('lCol').textContent = '';
   $('lShow').style.display = ''; $('lRate').style.display = 'none';
@@ -736,7 +759,8 @@ $('lSpeak').addEventListener('click', () => { if (lcur) speakWord(lcur.w); });
 $('lAgain').addEventListener('click', () => { if (lcur) speakWord(lcur.w); });
 $('lShow').addEventListener('click', () => {
   if (!lcur) return;
-  $('lSpeak').textContent = lcur.w;
+  $('lSpeak').style.display = 'none';
+  $('lEn').style.display = ''; $('lEn').textContent = lcur.w;
   $('lIpa').textContent = lcur.ipa;
   $('lZh').textContent = lcur.zh;
   $('lCol').textContent = lcur.col;
@@ -754,11 +778,17 @@ function newSpell(){
   if (!spPool.length) spPool = DATA.slice();
   sp = spPool[Math.floor(Math.random() * spPool.length)];
   $('spZh').textContent = sp.zh;
-  $('spCol').textContent = sp.col ? '线索：' + sp.col : '';
+  $('spCol').textContent = sp.col ? '线索：' + maskWord(sp.col, sp.w) : '';
   $('spFb').textContent = ''; $('spFb').className = 'fb';
   $('spInput').value = ''; $('spInput').focus();
   $('spellMeta').textContent = `共 ${spPool.length} 个候选 · 随机抽`;
   updateSpWrong();
+}
+function maskWord(text, w){
+  const t = String(w).split('/')[0].trim();
+  if (!t) return text;
+  const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  return text.replace(re, '____');
 }
 function normSpell(s){ return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').trim(); }
 function checkSpell(){
@@ -778,7 +808,7 @@ function updateSpWrong(){
 }
 $('spCheck').addEventListener('click', checkSpell);
 $('spNext').addEventListener('click', newSpell);
-$('spSkip').addEventListener('click', newSpell);
+$('spellSkip').addEventListener('click', newSpell);
 $('spInput').addEventListener('keydown', e => { if (e.key === 'Enter') { if ($('spFb').textContent.startsWith('✓')) newSpell(); else checkSpell(); } });
 $('spellHint').addEventListener('click', () => {
   if (!sp) return;
@@ -825,7 +855,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 </script>
 </body>
 </html>
-
 
 
 
